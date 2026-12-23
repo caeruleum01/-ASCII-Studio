@@ -18,7 +18,7 @@ jobs:
       - name: Build and verify APK
         run: |
           set -eu
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
           export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
           sdk="$ANDROID_HOME/platforms/android-35/android.jar"
           mkdir assets classes dex
@@ -62,7 +62,7 @@ jobs:
           })()
           JS
       - name: Publish test build
-        if: github.run_number == 1 || github.event_name == 'workflow_dispatch'
+        if: github.run_number == 2 || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
