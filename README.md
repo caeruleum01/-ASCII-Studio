@@ -20,10 +20,19 @@ Convierte fotos y videos en fondos de pantalla hechos con caracteres. Elige una 
 | Plataforma | Estado | Descargar |
 | --- | --- | --- |
 | Android 10 o superior | Final · 1.2.4 | [ASCII-Studio.apk](https://github.com/caeruleum01/-ASCII-Studio/releases/download/v1.2.4/ASCII-Studio.apk) |
-| Windows 10 y 11 x64 | Preliminar · 0.1.0 · Pendiente de prueba manual | [ASCII-Studio-Windows-x64.exe](https://github.com/caeruleum01/-ASCII-Studio/releases/download/windows-v0.1.0-preview.1/ASCII-Studio-Windows-x64.exe) |
-| Linux x86-64 | Preliminar · 0.1.0 · Pendiente de prueba manual | [AppImage](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v0.1.0-preview.1/ASCII-Studio-Linux-x86_64.AppImage) · [tar.gz](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v0.1.0-preview.1/ASCII-Studio-Linux-x86_64.tar.gz) |
+| Android 10 o superior | 2.0 · Preliminar | [ASCII Studio 2 · APK](https://github.com/caeruleum01/-ASCII-Studio/releases/download/android-v2.0.0-preview.1/ASCII-Studio.apk) |
+| Windows 10 y 11 x64 | Preliminar · 2.0 · Pendiente de prueba manual | [ASCII-Studio-Windows-x64.exe](https://github.com/caeruleum01/-ASCII-Studio/releases/download/windows-v2.0.0-preview.1/ASCII-Studio-Windows-x64.exe) |
+| Linux x86-64 | Preliminar · 2.0 · Pendiente de prueba manual | [AppImage](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v2.0.0-preview.1/ASCII-Studio-Linux-x86_64.AppImage) · [tar.gz](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v2.0.0-preview.1/ASCII-Studio-Linux-x86_64.tar.gz) |
 
 [Historial de versiones](https://github.com/caeruleum01/-ASCII-Studio/releases)
+
+## Interfaz 2.0
+
+En el teléfono, usa la barra inferior para alternar entre **Formato**, **Ajustes**, **Texto** y **Color**. En el escritorio, las herramientas están a la izquierda y las propiedades a la derecha. Amplía la vista previa con el icono situado junto a la barra de reproducción.
+
+Abre **Exportar** para elegir el movimiento, la duración y la frecuencia de grabación. Los valores de 12, 20, 24 o 30 FPS son objetivos. El resultado depende de la resolución y la velocidad del equipo.
+
+[Vista móvil](https://github.com/caeruleum01/-ASCII-Studio/releases/download/android-v2.0.0-preview.1/editor-360.png) · [Vista ancha](https://github.com/caeruleum01/-ASCII-Studio/releases/download/android-v2.0.0-preview.1/editor-1440.png) · [Notas de Android 2.0](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/android-v2.0.0-preview.1)
 
 ## Galería
 
@@ -39,18 +48,21 @@ Para reproducir los ejemplos, importa [el paisaje original](docs/luna.webp) y el
 
 ## Android 10 o superior
 
+**ASCII Studio 2** se instala por separado y puede convivir con Android 1.2.4. Las dos aplicaciones guardan sus fondos internos por separado.
+
 1. Instala el APK. Mantén actualizado Android System WebView.
 2. Abre la animación Eclipse o importa una foto o un video. Usa Imagen completa para evitar recortes o Rellenar para cubrir la pantalla. Ajusta zoom y posición.
 3. Selecciona vertical, 720 y 80 columnas para comenzar. Ajusta brillo, paleta y movimiento.
-4. Pulsa **Crear video** y deja el editor visible. El resultado se graba en tiempo real sin audio, hasta 20 fps. Los clips cortos se repiten.
+4. En la versión 2.0 abre **Exportar**. Pulsa **Crear video** y deja el editor visible. El resultado se graba en tiempo real sin audio. Los clips cortos se repiten.
 5. Pulsa **Guardar** para conservar una copia en Descargas o **Aplicar como fondo animado** para abrir el selector del sistema. Aplicar otro video reemplaza la copia interna aunque canceles la vista previa.
 
 La app elige MP4 o WebM según el soporte del dispositivo. Para reducir la carga baja las columnas y la resolución. Los controles de fondo y guardado directo son exclusivos de Android.
 
-**Si ya tienes la 1.2.4, puedes seguir usándola.** Las tres versiones de Android publicadas se firmaron con claves distintas. Para pasar de una anterior a la final, guarda primero tus creaciones en Descargas y desinstala la anterior. La desinstalación borra la copia interna del fondo.
+**Si ya tienes la 1.2.4, puedes seguir usándola.** Las versiones 1.x de Android se firmaron con claves distintas. Para pasar de una anterior a la final, guarda primero tus creaciones en Descargas y desinstala la anterior. La desinstalación borra la copia interna del fondo.
 
 ## Historial de Android
 
+- [2.0 · Preliminar](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/android-v2.0.0-preview.1) — Nueva interfaz táctil, muestras de color y controles de reproducción y exportación.
 - [1.2.4 · Versión final para Android](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v1.2.4) — Vista previa más ágil, menos trabajo al mover los controles y exportación a la resolución elegida.
 - [1.1.3 · Formatos y edición](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v1.1.3) — Medidas personalizadas, encuadre, colores, realce de bordes y hasta 240 columnas.
 - [1.0.2 · Primera versión](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v1.0.2) — Conversión de fotos y videos, exportación y fondos animados en Android.
@@ -63,11 +75,11 @@ Detalle controla las columnas de texto. Para distinguir contornos aumenta Realza
 
 ## Windows x64 · Pendiente de prueba manual
 
-[Notas de la versión y suma SHA-256](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/windows-v0.1.0-preview.1)
+[Notas de la versión y suma SHA-256](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/windows-v2.0.0-preview.1)
 
 1. Descarga **ASCII-Studio-Windows-x64.exe** y ábrelo. El ejecutable incluye .NET y requiere [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). No tiene firma digital.
 2. Pulsa **Ctrl + O** para importar una foto o un video. El editor comienza en 16:9 con 144 columnas. Para obtener 1920 × 1080, selecciona 1080 como lado corto.
-3. Ajusta la vista previa y elige **Foto PNG** o **Crear video**. Cuando el archivo esté listo, pulsa **Ctrl + S** o **Guardar** para elegir la carpeta.
+3. Ajusta la vista previa, abre **Exportar** y elige **Foto PNG** o **Crear video**. Cuando el archivo esté listo, pulsa **Guardar** o cierra el panel y usa **Ctrl + S** para elegir la carpeta.
 
 La exportación de video usa MP4 o WebM según el equipo. Para reproducirlo como fondo de escritorio necesitas una aplicación de fondos animados. La opción de aplicar directamente el fondo está disponible en Android.
 
@@ -75,7 +87,7 @@ El [flujo de Windows](.github/workflows/windows.yml) abre el ejecutable y compru
 
 ## Linux x86-64 · Pendiente de prueba manual
 
-[Notas de la versión y sumas SHA-256](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/linux-v0.1.0-preview.1)
+[Notas de la versión y sumas SHA-256](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/linux-v2.0.0-preview.1)
 
 Los dos paquetes contienen el mismo editor e incluyen Electron. Están dirigidos a escritorios Linux de 64 bits con procesador Intel o AMD. Elige un solo formato.
 
@@ -88,7 +100,7 @@ chmod +x ASCII-Studio-Linux-x86_64.AppImage
 
 **tar.gz** — Si tu equipo no puede montar el AppImage o falta FUSE, extrae el archivo completo. Abre la carpeta extraída y ejecuta `./ascii-studio`. Conserva el resto de archivos junto al ejecutable.
 
-Pulsa **Ctrl + O** para importar, **Espacio** para pausar y **Ctrl + S** para guardar el último resultado. Para mostrar un video como fondo necesitas un complemento o reproductor compatible con tu escritorio.
+Pulsa **Ctrl + O** para importar, **Espacio** para pausar y **Exportar** para crear un archivo. Usa **Guardar** o cierra el panel y pulsa **Ctrl + S** para guardar el último resultado. Para mostrar un video como fondo necesitas un complemento o reproductor compatible con tu escritorio.
 
 | Distribución | Estado |
 | --- | --- |

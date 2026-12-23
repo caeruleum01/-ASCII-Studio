@@ -26,10 +26,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Comprobar metadatos públicos sin imprimir sus valores
-        continue-on-error: true
-        run: |
-          curl -fsSL "https://api.github.com/users/$GITHUB_REPOSITORY_OWNER" | python3 -c "import sys,json; d=json.load(sys.stdin); print('PROFILE', [k for k in ['name','email','location','bio','company','blog','twitter_username'] if d.get(k)])"
       - name: Build and verify APK
         run: |
           set -eu
