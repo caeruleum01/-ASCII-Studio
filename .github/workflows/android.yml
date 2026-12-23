@@ -12,7 +12,7 @@ on:
         required: false
   push:
     branches: [main]
-    paths-ignore: ['**.md', '.github/workflows/android.yml']
+    paths-ignore: ['**.md', '.github/workflows/android.yml', 'windows/**', '.github/workflows/windows.yml']
 permissions:
   contents: write
 jobs:

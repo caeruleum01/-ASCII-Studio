@@ -1,0 +1,43 @@
+name: Windows x64
+on:
+  push:
+    branches: [main]
+    paths: ['windows/**', 'index.html', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Compilar aplicación
+        run: dotnet publish windows/Studio.csproj -c Release -o dist
+      - name: Abrir el EXE, exportar e importar PNG y video
+        working-directory: dist
+        run: |
+          $app = Start-Process .\ASCII-Studio-Windows-x64.exe -ArgumentList '--check' -PassThru
+          if (!$app.WaitForExit(90000)) { $app.Kill(); throw "Timeout" }
+          Get-Content check.log
+          if ($app.ExitCode -ne 0 -or !(Select-String -Path check.log -Pattern '^PASS ')) { throw "Error de validación" }
+          $name = 'ASCII-Studio-Windows-x64.exe'
+          "$((Get-FileHash $name).Hash)  $name" | Set-Content SHA256.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-x64
+          path: |
+            dist/*.exe
+            dist/SHA256.txt
+      - name: Publicar versión preliminar
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[windows-preview]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create windows-v0.1.0-preview.1 dist/ASCII-Studio-Windows-x64.exe dist/SHA256.txt --target "$env:GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio para Windows x64 · 0.1.0 · Pendiente de prueba manual" --notes-file windows/NOTES.md
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          gh release view windows-v0.1.0-preview.1 --json isPrerelease,assets --jq '{preview:.isPrerelease,files:[.assets[].name]}'
+          gh api repos/caeruleum01/-ASCII-Studio/releases/latest --jq .tag_name
