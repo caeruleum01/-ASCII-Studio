@@ -46,7 +46,7 @@ class Studio : Form
         try
         {
             string profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ASCII Studio","WebView2");
-            var env = await CoreWebView2Environment.CreateAsync(null,profile);
+            var env = await CoreWebView2Environment.CreateAsync(null,profile,check ? new CoreWebView2EnvironmentOptions("--disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows") : null);
             await browser.EnsureCoreWebView2Async(env);
             var core = browser.CoreWebView2;
             core.Settings.AreDevToolsEnabled = false;
@@ -55,8 +55,18 @@ class Studio : Form
             core.NewWindowRequested += (_,e) => e.Handled = true;
             core.NavigationStarting += (_,e) => e.Cancel = e.Uri != "about:blank" && !e.Uri.StartsWith("data:text/html");
             core.DownloadStarting += Save;
-            if(check) core.WebMessageReceived += (_,e) => Finish(e.TryGetWebMessageAsString());
-            var html = Read("editor").Replace("</script></html>", "\n"+Read("desktop")+"\n"+(check?Read("check"):"")+"\n</script></html>");
+            if(check)
+            {
+                core.WebMessageReceived += (_,e) => {
+                    var result=e.TryGetWebMessageAsString();
+                    BeginInvoke(new Action(()=>Finish(result)));
+                };
+                core.NavigationCompleted += async (_,e) => {
+                    if(!e.IsSuccess){ Finish(e.WebErrorStatus.ToString()); return; }
+                    await core.ExecuteScriptAsync(Read("check"));
+                };
+            }
+            var html = Read("editor").Replace("</script></html>", "\n"+Read("desktop")+"\n</script></html>");
             core.NavigateToString(html);
         }
         catch(WebView2RuntimeNotFoundException)

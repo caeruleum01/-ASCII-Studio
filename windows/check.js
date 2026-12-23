@@ -21,5 +21,5 @@
   if(!src||(src.videoWidth||src.naturalWidth)!==1280||(src.videoHeight||src.naturalHeight)!==720)throw Error('Import or dimensions')
   results.push(file.type+' 1280x720 '+file.size)
  }
- chrome.webview.postMessage('PASS '+results.join(', '))
-})().catch(e=>chrome.webview.postMessage('FAIL '+e))
+ window.chrome.webview.postMessage('PASS '+results.join(', '))
+})().catch(e=>window.chrome.webview.postMessage('FAIL '+e))
