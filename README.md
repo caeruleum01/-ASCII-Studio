@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Android 10 o superior | Final · 1.2.4 | [ASCII-Studio.apk](https://github.com/caeruleum01/-ASCII-Studio/releases/download/v1.2.4/ASCII-Studio.apk) |
 | Windows 10 y 11 x64 | Preliminar · 0.1.0 · Pendiente de prueba manual | [ASCII-Studio-Windows-x64.exe](https://github.com/caeruleum01/-ASCII-Studio/releases/download/windows-v0.1.0-preview.1/ASCII-Studio-Windows-x64.exe) |
+| Linux x86-64 | Preliminar · 0.1.0 · Pendiente de prueba manual | [AppImage](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v0.1.0-preview.1/ASCII-Studio-Linux-x86_64.AppImage) · [tar.gz](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v0.1.0-preview.1/ASCII-Studio-Linux-x86_64.tar.gz) |
 
 Crea fondos animados con caracteres ASCII, binarios y hexadecimales. El procesamiento se hace en el dispositivo, sin subir fotos ni videos.
 
@@ -44,6 +45,25 @@ Detalle controla las columnas de texto. Para distinguir contornos aumenta Realza
 La exportación de video usa MP4 o WebM según el equipo. Para reproducirlo como fondo de escritorio necesitas una aplicación de fondos animados. La opción de aplicar directamente el fondo está disponible en Android.
 
 El [flujo de Windows](.github/workflows/windows.yml) abre el ejecutable y comprueba que pueda exportar e importar PNG y video a 1280 × 720. Quedan por probar manualmente los diálogos de archivos y el rendimiento en distintos equipos.
+
+## Linux x86-64 · Pendiente de prueba manual
+
+[Notas de la versión y sumas SHA-256](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/linux-v0.1.0-preview.1)
+
+Los dos paquetes contienen el mismo editor e incluyen Electron. Están dirigidos a escritorios Linux de 64 bits con procesador Intel o AMD. Elige un solo formato.
+
+**AppImage** — Descarga el archivo, abre una terminal en la carpeta de descarga y ejecuta como usuario normal
+
+```bash
+chmod +x ASCII-Studio-Linux-x86_64.AppImage
+./ASCII-Studio-Linux-x86_64.AppImage
+```
+
+**tar.gz** — Si tu equipo no puede montar el AppImage o falta FUSE, extrae el archivo completo. Abre la carpeta extraída y ejecuta `./ascii-studio`. Conserva el resto de archivos junto al ejecutable.
+
+Pulsa **Ctrl + O** para importar, **Espacio** para pausar y **Ctrl + S** para guardar el último resultado. Para mostrar un video como fondo necesitas un complemento o reproductor compatible con tu escritorio.
+
+El [flujo de Linux](.github/workflows/linux.yml) abre el contenido extraído del AppImage y del tar.gz en Ubuntu 22.04 con pantalla virtual. Comprueba la exportación e importación de PNG y video a 1280 × 720. Durante la prueba la pantalla virtual registró errores gráficos, aunque ambas exportaciones terminaron correctamente. Quedan pendientes las pruebas del montaje con FUSE, los diálogos de archivos, sesiones Wayland y la compatibilidad con Arch, Debian y Fedora.
 
 ## Versión para navegador
 
