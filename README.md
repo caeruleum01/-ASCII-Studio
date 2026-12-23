@@ -1,4 +1,21 @@
+<p align="center">
+  <img src="docs/portada.gif" alt="ASCII Studio · Fondos animados con caracteres" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v1.2.4"><img alt="Versión estable de Android 1.2.4" src="https://img.shields.io/badge/Android-1.2.4-8c68eb?style=flat-square"></a>
+  <a href="https://github.com/caeruleum01/-ASCII-Studio/releases"><img alt="Windows y Linux en versión preliminar" src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux-preliminar-54dafa?style=flat-square"></a>
+  <a href="https://github.com/caeruleum01/-ASCII-Studio/releases"><img alt="Descargas totales" src="https://img.shields.io/github/downloads/caeruleum01/-ASCII-Studio/total?label=Descargas&color=7746ed&style=flat-square"></a>
+  <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/Licencia-MIT-54dafa?style=flat-square"></a>
+</p>
+
 # ASCII Studio
+
+Convierte fotos y videos en fondos de pantalla hechos con caracteres. Elige una paleta, ajusta cuánto detalle conservar y mira el resultado mientras editas. **Tus archivos se procesan en tu dispositivo.**
+
+[Descargas](#descargas) · [Galería](#galería) · [Guía de edición](#formatos-y-edición) · [Licencia](#licencia)
+
+## Descargas
 
 | Plataforma | Estado | Descargar |
 | --- | --- | --- |
@@ -6,9 +23,19 @@
 | Windows 10 y 11 x64 | Preliminar · 0.1.0 · Pendiente de prueba manual | [ASCII-Studio-Windows-x64.exe](https://github.com/caeruleum01/-ASCII-Studio/releases/download/windows-v0.1.0-preview.1/ASCII-Studio-Windows-x64.exe) |
 | Linux x86-64 | Preliminar · 0.1.0 · Pendiente de prueba manual | [AppImage](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v0.1.0-preview.1/ASCII-Studio-Linux-x86_64.AppImage) · [tar.gz](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v0.1.0-preview.1/ASCII-Studio-Linux-x86_64.tar.gz) |
 
-Crea fondos animados con caracteres ASCII, binarios y hexadecimales. El procesamiento se hace en el dispositivo, sin subir fotos ni videos.
-
 [Historial de versiones](https://github.com/caeruleum01/-ASCII-Studio/releases)
+
+## Galería
+
+El mismo paisaje, visto con tres juegos de caracteres. Abre cada imagen para distinguir las letras, los números y los símbolos.
+
+| Original | ASCII · Violeta neón |
+| --- | --- |
+| [![Luna creciente y montañas sobre un lago](docs/luna.webp)](docs/luna.webp) | [![Paisaje en caracteres ASCII violetas](docs/violeta.png)](docs/violeta.png) |
+| **Binario · Matrix** | **Hexadecimal · Color original** |
+| [![Paisaje verde con ceros y unos](docs/binario.png)](docs/binario.png) | [![Paisaje hexadecimal con los colores de la ilustración](docs/hexadecimal.png)](docs/hexadecimal.png) |
+
+Para reproducir los ejemplos, importa [el paisaje original](docs/luna.webp) y elige **16:9**, lado corto de **720 px**, **144 columnas**, brillo al **170 %** y movimiento **Sin efecto**. Cambia la paleta y los caracteres según la tabla.
 
 ## Android 10 o superior
 
@@ -20,7 +47,7 @@ Crea fondos animados con caracteres ASCII, binarios y hexadecimales. El procesam
 
 La app elige MP4 o WebM según el soporte del dispositivo. Para reducir la carga baja las columnas y la resolución. Los controles de fondo y guardado directo son exclusivos de Android.
 
-**Si ya tienes la 1.2.4, puedes seguir usándola.** Las tres versiones publicadas se firmaron con claves distintas. Para pasar de una anterior a la final, guarda primero tus creaciones en Descargas y desinstala la anterior. La desinstalación borra la copia interna del fondo.
+**Si ya tienes la 1.2.4, puedes seguir usándola.** Las tres versiones de Android publicadas se firmaron con claves distintas. Para pasar de una anterior a la final, guarda primero tus creaciones en Descargas y desinstala la anterior. La desinstalación borra la copia interna del fondo.
 
 ## Historial de Android
 
@@ -75,12 +102,34 @@ El [flujo de Linux](.github/workflows/linux.yml) abre el contenido extraído del
 
 Descarga [index.html](https://github.com/caeruleum01/-ASCII-Studio/raw/refs/heads/main/index.html) y ábrelo en un navegador moderno con MediaRecorder. Funciona sin servidor.
 
-## Compilación de Windows
+## Desarrollo
+
+| Plataforma | Estado de la compilación |
+| --- | --- |
+| Android | [![Estado de android](https://img.shields.io/github/actions/workflow/status/caeruleum01/-ASCII-Studio/android.yml?branch=main&label=Compilaci%C3%B3n&style=flat-square)](https://github.com/caeruleum01/-ASCII-Studio/actions/workflows/android.yml) |
+| Windows | [![Estado de windows](https://img.shields.io/github/actions/workflow/status/caeruleum01/-ASCII-Studio/windows.yml?branch=main&label=Compilaci%C3%B3n&style=flat-square)](https://github.com/caeruleum01/-ASCII-Studio/actions/workflows/windows.yml) |
+| Linux | [![Estado de linux](https://img.shields.io/github/actions/workflow/status/caeruleum01/-ASCII-Studio/linux.yml?branch=main&label=Compilaci%C3%B3n&style=flat-square)](https://github.com/caeruleum01/-ASCII-Studio/actions/workflows/linux.yml) |
+
+Las insignias indican el resultado de las tareas automáticas. Las pruebas manuales pendientes se detallan en cada plataforma.
+
+El [generador de la galería](docs/galeria.cjs) usa el editor del proyecto en Chrome. La portada y las imágenes de ejemplo se guardan en `docs`, fuera de las aplicaciones.
+
+### Compilación de Windows
 
 Con el SDK de .NET 8 en Windows, ejecuta `dotnet publish windows/Studio.csproj -c Release -o dist` desde la raíz del proyecto. El ejecutable se genera en `dist`.
 
-## Compilación de Android
+### Compilación de Android
 
 El [flujo de Android](.github/workflows/android.yml) usa JDK 17, Android SDK 35 y Build Tools 35.0.0. Comprueba la firma del APK y la exportación de imágenes y videos en Chromium. Cada compilación genera su propia clave y se guarda en Actions. Los APK publicados en Releases se conservan por separado.
 
 Para publicar desde Actions, indica la etiqueta de versión y sus cambios al ejecutar el flujo manualmente. Deja la etiqueta en blanco para compilar sin publicar.
+
+### Compilación de Linux
+
+El [flujo de Linux](.github/workflows/linux.yml) prepara el editor con Electron y genera los paquetes AppImage y tar.gz. Los pasos de compilación y verificación están en ese archivo.
+
+## Licencia
+
+El código se distribuye bajo la [licencia MIT](LICENSE). Puedes usarlo, modificarlo y redistribuirlo, incluso en proyectos comerciales, conservando el aviso de autoría y la licencia en las copias o partes sustanciales del software. Se ofrece sin garantía.
+
+El logo y la ilustración lunar se generaron para este proyecto con ayuda de IA. Las tres conversiones de la galería son exportaciones de ASCII Studio.
