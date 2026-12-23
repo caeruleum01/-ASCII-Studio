@@ -31,7 +31,7 @@ async function generar(){
     if(data.length<15000)throw Error('Revisar la imagen '+nombre)
     fs.writeFileSync('docs/'+nombre+'.png',data)
   }
-  await page.evaluate(async()=>{
+  await page.evaluate(async encoded=>{
     reset()
     $('ratio').value='1:1'
     $('density').value=64
@@ -41,11 +41,11 @@ async function generar(){
     $('chars').selectedIndex=0
     $('motion').selectedIndex=0
     window.logo=new Image()
-    logo.src='docs/logo.png'
+    logo.src='data:image/png;base64,'+encoded
     await logo.decode()
     window.portada=document.createElement('canvas')
     portada.width=1200;portada.height=300
-  })
+  },fs.readFileSync('docs/logo.png','base64'))
   for(let i=0;i<36;i++){
     const frame=await page.evaluate(i=>{
       t=i/36*Number($('secs').value)
