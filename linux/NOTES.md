@@ -6,4 +6,10 @@ Editor local con vista previa, controles de color, detalle y encuadre. Importa f
 - **tar.gz** — Extrae la carpeta completa y ejecuta `ascii-studio` desde ella si prefieres evitar el montaje del AppImage.
 - **SHA256SUMS** — Sumas de verificación de ambos archivos.
 
-El flujo automático prueba el editor de ambos paquetes en Ubuntu con pantalla virtual. Queda pendiente probarlo en equipos físicos, en Arch, Debian y Fedora, y en sesiones Wayland.
+| Distribución | Estado |
+| --- | --- |
+| Fedora | Pendiente de prueba |
+| Arch Linux | Pendiente de prueba |
+| Ubuntu 22.04 | Exportación e importación verificadas en pantalla virtual. Pendiente de prueba manual. |
+
+Queda pendiente comprobar ambos paquetes en equipos físicos y en sesiones Wayland.

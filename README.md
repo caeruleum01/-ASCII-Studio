@@ -63,7 +63,13 @@ chmod +x ASCII-Studio-Linux-x86_64.AppImage
 
 Pulsa **Ctrl + O** para importar, **Espacio** para pausar y **Ctrl + S** para guardar el último resultado. Para mostrar un video como fondo necesitas un complemento o reproductor compatible con tu escritorio.
 
-El [flujo de Linux](.github/workflows/linux.yml) abre el contenido extraído del AppImage y del tar.gz en Ubuntu 22.04 con pantalla virtual. Comprueba la exportación e importación de PNG y video a 1280 × 720. Durante la prueba la pantalla virtual registró errores gráficos, aunque ambas exportaciones terminaron correctamente. Quedan pendientes las pruebas del montaje con FUSE, los diálogos de archivos, sesiones Wayland y la compatibilidad con Arch, Debian y Fedora.
+| Distribución | Estado |
+| --- | --- |
+| Fedora | Pendiente de prueba |
+| Arch Linux | Pendiente de prueba |
+| Ubuntu 22.04 | Exportación e importación verificadas en pantalla virtual. Pendiente de prueba manual. |
+
+El [flujo de Linux](.github/workflows/linux.yml) abre el contenido extraído del AppImage y del tar.gz en Ubuntu 22.04 con pantalla virtual. Comprueba la exportación e importación de PNG y video a 1280 × 720. Durante la prueba la pantalla virtual registró errores gráficos, aunque ambas exportaciones terminaron correctamente. Quedan pendientes las pruebas del montaje con FUSE, los diálogos de archivos y las sesiones Wayland.
 
 ## Versión para navegador
 
