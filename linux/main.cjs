@@ -29,7 +29,8 @@ app.whenReady().then(async()=>{
   await win.loadFile(path.join(__dirname,'editor.html'))
   if(check){
     const result=await page.executeJavaScript(fs.readFileSync(path.join(__dirname,'check.js'),'utf8'),true)
-    console.log('PASS Linux',result)
+    fs.writeFileSync('check.log','PASS '+JSON.stringify(result))
+    console.log('PASS Linux',result.summary)
     app.exit(0)
   }
 }).catch(error=>{

@@ -2,7 +2,7 @@ name: Windows x64
 on:
   push:
     branches: [main]
-    paths: ['windows/**', 'index.html', '.github/workflows/windows.yml']
+    paths: ['windows/**', 'linux/verify.cjs', 'index.html', '.github/workflows/windows.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,9 +21,13 @@ jobs:
         working-directory: dist
         run: |
           $app = Start-Process .\ASCII-Studio-Windows-x64.exe -ArgumentList '--check' -PassThru
-          if (!$app.WaitForExit(90000)) { $app.Kill(); throw "Timeout" }
-          Get-Content check.log
+          if (!$app.WaitForExit(420000)) { $app.Kill(); throw "Timeout" }
+          if ($app.ExitCode -ne 0) { Get-Content check.log -TotalCount 1 | ForEach-Object { $_.Substring(0,[Math]::Min(160,$_.Length)) }; throw "Error del editor" }
           if ($app.ExitCode -ne 0 -or !(Select-String -Path check.log -Pattern '^PASS ')) { throw "Error de validación" }
+          npm install --ignore-scripts --no-save ffprobe-static@3.1.0
+          $probe = node -p "require('ffprobe-static').path"
+          node ../linux/verify.cjs "$probe"
+          if ($LASTEXITCODE -ne 0) { throw "Error de sincronización" }
           $name = 'ASCII-Studio-Windows-x64.exe'
           "$((Get-FileHash $name).Hash)  $name" | Set-Content SHA256.txt -Encoding ascii
       - uses: actions/upload-artifact@v4
@@ -37,7 +41,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create windows-v2.0.0-preview.1 dist/ASCII-Studio-Windows-x64.exe dist/SHA256.txt --target "$env:GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio para Windows x64 · 2.0 · Pendiente de prueba manual" --notes-file windows/NOTES.md
+          gh release create windows-v2.0.1-preview.1 dist/ASCII-Studio-Windows-x64.exe dist/SHA256.txt --target "$env:GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio para Windows x64 · 2.0.1 · Pendiente de prueba manual" --notes-file windows/NOTES.md
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          gh release view windows-v2.0.0-preview.1 --json isPrerelease,assets --jq '{preview:.isPrerelease,files:[.assets[].name]}'
+          gh release view windows-v2.0.1-preview.1 --json isPrerelease,assets --jq '{preview:.isPrerelease,files:[.assets[].name]}'
           gh api repos/caeruleum01/-ASCII-Studio/releases/latest --jq .tag_name

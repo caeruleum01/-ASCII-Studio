@@ -21,7 +21,7 @@ jobs:
       - name: Empaquetar para Linux
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y xvfb xauth libfuse2 imagemagick libasound2 libgtk-3-0
+          sudo apt-get install -y ffmpeg xvfb xauth libfuse2 imagemagick libasound2 libgtk-3-0
           convert ../docs/logo.png -resize 512x512 icon.png
           npm install --save-dev --save-exact electron@latest electron-builder@latest
           node prepare.cjs
@@ -37,9 +37,11 @@ jobs:
           binary=$(find unpacked -type f -name ascii-studio -print -quit)
           test -n "$binary"
           for exe in ./squashfs-root/AppRun "$binary"; do
+            rm -f check.log
             echo "Checking $exe"
-            timeout 75s xvfb-run -a "$exe" --check | tee result.log
+            timeout 330s xvfb-run -a "$exe" --check | tee result.log
             grep -q 'PASS Linux image/png 1280x720,\? .*video/' result.log
+            node ../verify.cjs
           done
           sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@v4
@@ -55,6 +57,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create linux-v2.0.0-preview.1 dist/*.AppImage dist/*.tar.gz dist/SHA256SUMS --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio para Linux x86-64 · 2.0 · Pendiente de prueba manual" --notes-file NOTES.md
-          gh release view linux-v2.0.0-preview.1 --json isPrerelease,assets --jq '{preview:.isPrerelease,files:[.assets[].name]}'
+          gh release create linux-v2.0.1-preview.1 dist/*.AppImage dist/*.tar.gz dist/SHA256SUMS --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio para Linux x86-64 · 2.0.1 · Pendiente de prueba manual" --notes-file NOTES.md
+          gh release view linux-v2.0.1-preview.1 --json isPrerelease,assets --jq '{preview:.isPrerelease,files:[.assets[].name]}'
           gh api repos/caeruleum01/-ASCII-Studio/releases/latest --jq .tag_name
