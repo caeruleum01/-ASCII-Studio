@@ -116,7 +116,11 @@ jobs:
                 })
               }
               await p.evaluate(()=>{$('res').value='360';size()})
-              for(const fps of [60,90,30]){
+              for(const fps of [60,90,48,30]){
+                if(fps===48)await p.evaluate(()=>{
+                  const test=VideoEncoder.isConfigSupported.bind(VideoEncoder)
+                  VideoEncoder.isConfigSupported=x=>x.codec==='vp8'?test(x):Promise.resolve({supported:false})
+                })
                 if(fps===30)await p.evaluate(()=>{window.VideoEncoder=undefined})
                 await p.selectOption('#fps',String(fps))
                 await p.click('#rec')

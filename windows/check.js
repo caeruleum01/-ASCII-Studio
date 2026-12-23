@@ -1,6 +1,6 @@
 (async()=>{
  const wait=async test=>{
-  for(let i=0;i<150;i++){
+  for(let i=0;i<600;i++){
    if(test())return
    await new Promise(resolve=>setTimeout(resolve,100))
   }

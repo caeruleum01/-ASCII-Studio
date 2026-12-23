@@ -255,7 +255,7 @@ function webm(frames,w,h,fps){
   offset+=cluster.length;parts.push(cluster)
  }
  parts.push(element(0x1c53bb6b,...cues))
- return new Blob([long(0x18538067),len(parts.reduce((n,p)=>n+p.length,0)),...parts],{type:'video/webm'})
+ return new Blob([header,long(0x18538067),len(parts.reduce((n,p)=>n+p.length,0)),...parts],{type:'video/webm'})
 }
 async function webpFrame(){
  const blob=await new Promise(done=>c.toBlob(done,'image/webp',.84))
