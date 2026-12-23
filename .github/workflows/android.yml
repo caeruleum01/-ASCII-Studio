@@ -50,6 +50,8 @@ jobs:
           path: ASCII-Studio.apk
       - name: Test editor in Chromium
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
           npm install playwright
           npx playwright install chromium
           node <<'JS'
@@ -88,6 +90,14 @@ jobs:
               await p.click('#expand');await p.click('#expand')
               await p.click('#exportBtn')
               await p.selectOption('#secs','3')
+              await p.selectOption('#fps','60')
+              const verify=async(file,fps,name)=>{
+                const path=await file.path()
+                const raw=require('child_process').execFileSync('ffprobe',['-v','error','-count_frames','-show_entries','stream=width,height,codec_name,nb_read_frames:format=duration','-of','json',path],{encoding:'utf8'})
+                const {streams:[st],format}=JSON.parse(raw)
+                console.log('MEDICION',name,st.codec_name,st.width,st.height,st.nb_read_frames,format.duration)
+                if(+st.nb_read_frames!==fps*3||Math.abs(+format.duration-3)>.005||!Number.isFinite(+format.duration))throw Error('timing')
+              }
               for(const id of ['png','rec']){
                 if(id==='rec')await p.evaluate(()=>{
                   const before=c.toDataURL()
@@ -95,14 +105,24 @@ jobs:
                   if(before===c.toDataURL())throw Error('no change')
                 })
                 await p.click('#'+id)
-                await p.waitForSelector('#save:visible',{timeout:15000})
+                await p.waitForSelector('#save:visible',{timeout:90000})
                 const [file]=await Promise.all([p.waitForEvent('download'),p.click('#save')])
                 console.log(file.suggestedFilename())
+                if(id==='rec')await verify(file,60,'imagen')
                 await p.setInputFiles('#file', {name:file.suggestedFilename(),mimeType:await p.evaluate(()=>fetch(document.querySelector('#save').href).then(r=>r.blob()).then(b=>b.type)),buffer:require('fs').readFileSync(await file.path())})
                 await p.waitForFunction(()=>src && !loading,null,{timeout:10000})
                 await p.evaluate(()=>{
                   if((src.videoWidth||src.naturalWidth)!==720||(src.videoHeight||src.naturalHeight)!==1280)throw Error('export resolution')
                 })
+              }
+              await p.evaluate(()=>{$('res').value='360';size()})
+              for(const fps of [60,90,30]){
+                if(fps===30)await p.evaluate(()=>{window.VideoEncoder=undefined})
+                await p.selectOption('#fps',String(fps))
+                await p.click('#rec')
+                await p.waitForSelector('#save:visible',{timeout:120000})
+                const [out]=await Promise.all([p.waitForEvent('download'),p.click('#save')])
+                await verify(out,fps,'video')
               }
             }finally{await b.close()}
           })()
@@ -111,12 +131,15 @@ jobs:
         with:
           name: Vistas-del-editor
           path: editor-*.png
-      - name: Publicar Android 2.0 preliminar
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[android-preview]')
+      - name: Publicar la versión estable de Android
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[estable-2.0.1]')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create android-v2.0.0-preview.1 ASCII-Studio.apk editor-*.png --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio 2.0 · Android · Preliminar" --notes "Nueva interfaz con barra inferior, vista ampliada, controles de reproducción, muestras de color y menú de exportación. Se instala como ASCII Studio 2 junto a la versión estable. Pendiente de prueba en dispositivo físico."
+          gh release create v2.0.1 ASCII-Studio.apk editor-*.png --target "$GITHUB_SHA" --latest --title "ASCII Studio v2.0.1 · Android · Versión estable" --notes-file docs/ANDROID-2.0.1.md
+          gh release edit v1.2.4 --title "ASCII Studio v1.2.4 · Optimización de la vista previa" --notes-file docs/ANDROID-1.2.4.md --latest=false
+          gh release edit android-v2.0.0-preview.1 --title "ASCII Studio 2.0 · Android · Vista previa anterior" --notes-file docs/ANDROID-2.0.md --latest=false
+          gh api repos/caeruleum01/-ASCII-Studio/releases/latest --jq .tag_name
       - name: Publicar versión con sus notas
         if: github.event_name == 'workflow_dispatch' && inputs.tag != ''
         env:

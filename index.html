@@ -10,13 +10,13 @@ main{display:flex;flex-direction:column}section{padding:0;height:45%;flex-shrink
 }
 @media(max-height:500px) and (max-width:799px){main{display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr auto}nav{grid-column:1/3}section{height:100%}aside{border-radius:0}}
 @media(min-width:800px) and (max-width:1050px){main{grid-template-columns:80px minmax(0,1fr) 305px}section{padding:8px}.player{gap:6px}aside{padding:10px}#time{font-size:11px}section .bar strong{font-size:12px}.player #fps{display:none}}#options .grid{margin-top:10px}.bar h2{font-size:19px}#view{width:104px}.slider:first-child output{font-size:13px}#position>label:first-child{margin-bottom:10px}#letters p{color:#c4b7fa}@media(max-width:370px){header strong{font-size:15px}header .hot{padding-inline:6px}header small{font-size:11px}aside{padding-inline:11px}}@media(min-width:800px) and (max-width:940px){section .bar strong{font-size:0;gap:0}}</style>
-<header><strong><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#00dbff" d="M3 43 19 5h8L11 43Z"/><path fill="#8f24ff" d="M21 5h8l16 38h-8Z"/><path fill="#cd91ff" d="M17 29h4v4h-4zm5 0h4v4h-4zm5 0h4v4h-4z"/></svg> ASCII Studio <small>2.0</small></strong><span id=info></span><button class=hot id=exportBtn><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg>Exportar</button></header>
+<header><strong><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#00dbff" d="M3 43 19 5h8L11 43Z"/><path fill="#8f24ff" d="M21 5h8l16 38h-8Z"/><path fill="#cd91ff" d="M17 29h4v4h-4zm5 0h4v4h-4zm5 0h4v4h-4z"/></svg> ASCII Studio <small>2.0.1</small></strong><span id=info></span><button class=hot id=exportBtn><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg>Exportar</button></header>
 <main>
 <nav aria-label="Herramientas"><button type=button data-tab="0" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Importar</button><button type=button data-tab="1" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5M7 8h10v8H7z"/></svg>Formato</button><button type=button data-tab="2" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z"/></svg>Ajustes</button><button type=button data-tab="3" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8V4h16v4m-8-4v16m-4 0h8"/></svg>Texto</button><button type=button data-tab="4" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 21a9 9 0 1 1 8-10c0 6-7 1-7 6 0 1 2 4-1 4zM7 11h1m2-4h1m4 1h1"/></svg>Color</button><input hidden type=file id=file accept="image/*,video/*"></nav>
 <section id=preview>
 <div class=bar><strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg> Vista previa</strong><button id=demo>Eclipse</button><select aria-label="Zoom de vista previa" id=view><option value=1>Ajustar</option><option value=.75>75%</option><option value=1.5>150%</option><option value=2>200%</option></select></div>
 <div id=viewport><canvas id=c></canvas></div>
-<div class=player><button id=pause aria-label="Pausar">Ⅱ</button><span id=time>00:00 / 00:06</span><input type=range id=seek min=0 max=1000 value=0 aria-label="Posición"><select aria-label="Fotogramas por segundo" id=fps><option value=12>12 FPS</option><option value=20 selected>20 FPS</option><option value=24>24 FPS</option><option value=30>30 FPS</option></select><button id=expand aria-label="Ampliar vista previa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+<div class=player><button id=pause aria-label="Pausar">Ⅱ</button><span id=time>00:00 / 00:06</span><input type=range id=seek min=0 max=1000 value=0 aria-label="Posición"><select aria-label="Fotogramas por segundo" id=fps><option value=12>12 FPS</option><option value=20>20 FPS</option><option value=24>24 FPS</option><option value=30 selected>30 FPS</option><option value=48>48 FPS</option><option value=60>60 FPS</option><option value=90>90 FPS</option></select><button id=expand aria-label="Ampliar vista previa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
 </section>
 <aside><div class=bar><h2 id=title>Ajustes</h2><button id=restore title="Restablecer imagen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg> Restablecer</button></div>
 <div id=framing class=desktop><div class=grid><label>Formato<select id=ratio><option>9:16</option><option>9:19.5</option><option>9:20</option><option>9:21</option><option>3:4</option><option>4:5</option><option>1:1</option><option>4:3</option><option>3:2</option><option>16:10</option><option>16:9</option><option>21:9</option><option>32:9</option><option>Original</option><option>Personalizado</option></select></label>
@@ -39,12 +39,12 @@ main{display:flex;flex-direction:column}section{padding:0;height:45%;flex-shrink
 </div>
 </aside></main>
 <dialog id=sheet><div class=bar><h2>Exportar</h2><button id=closeSheet aria-label="Cerrar">✕</button></div><p id=spec></p>
-<div id=options></div><p>El video se graba sin audio desde el inicio. Mantén la aplicación visible.</p>
-<div class=row><button id=png>Foto PNG</button><button class=hot id=rec>Crear video</button></div><p id=status role=status></p><a id=save hidden>Guardar</a><button hidden id=wall style="margin-top:10px;width:100%">Aplicar como fondo animado</button></dialog>
+<div id=options></div><p>Video sin audio desde el inicio. La duración se mantiene aunque el proceso tarde más. A 60 o 90 FPS, empieza con 720p.</p>
+<div class=row><button id=png>Foto PNG</button><button class=hot id=rec>Crear video</button></div><button hidden id=cancelVideo>Cancelar</button><p id=status role=status></p><a id=save hidden>Guardar</a><button hidden id=wall style="margin-top:10px;width:100%">Aplicar como fondo animado</button></dialog>
 <script>
 const $=id=>document.getElementById(id),c=$('c'),ctx=c.getContext('2d'),s=document.createElement('canvas'),g=s.getContext('2d',{willReadFrequently:true}),v=document.createElement('video'),msg=$('status')
 v.muted=true;v.loop=true;v.playsInline=true
-let src=null,url,playing=true,t=0,last=0,record=null,start=0,downloadURL,loading=false
+let src=null,url,playing=true,t=0,last=0,downloadURL,loading=false
 function lock(b){document.querySelectorAll('input,select,button').forEach(a=>a.disabled=b);$('res').disabled=b||$('ratio').value==='Personalizado'}
 let outW,outH,full=false,dirty=false,cache=null,atlas=null,pixels
 function dimensions(canvas,w,h){
@@ -74,7 +74,7 @@ updateInputs()
 dirty=false
 let n=+$('res').value,r=$('ratio').value,manual=r==='Personalizado'
 $('custom').hidden=!manual
-$('res').disabled=manual||!!record
+$('res').disabled=manual
 let [a,b]=r.split(':').map(Number)
 if(r==='Original'){a=src?.videoWidth||src?.naturalWidth||9;b=src?.videoHeight||src?.naturalHeight||16}
 let w=manual?+$('cw').value:n*a/Math.min(a,b),h=manual?+$('ch').value:n*b/Math.min(a,b)
@@ -155,11 +155,17 @@ else{
 if(!full)ctx.putImageData(pixels,0,0)
 }
 function tick(now){
-if(dirty&&!loading&&!full){size();last=now}
-else if(playing&&!loading&&(record||!src||src===v||$('motion').selectedIndex!==1)&&now-last>=1000/Number($('fps').value)-2){t=record?(now-start)/1000:t+Math.min(.15,(now-last)/1000);last=now;draw();progress()
-if(record){msg.textContent='Grabando… '+Math.min(100,Math.floor(t/$('secs').value*100))+' %';if(t>=+$('secs').value&&record.state=='recording')record.stop()}}
-requestAnimationFrame(tick)}
-function play(b){playing=b;$('pause').textContent=b?'Ⅱ':'▶';$('pause').setAttribute('aria-label',b?'Pausar':'Continuar');if(src===v){if(b)v.play().catch(()=>msg.textContent='Pulsa Pausar y luego Continuar.');else v.pause()}}
+ if(dirty&&!loading&&!full){size();last=now}
+ else if(playing&&!loading&&!full&&(!src||src===v||$('motion').selectedIndex!==1)){
+  const interval=1000/Number($('fps').value)
+  if(now-last>=interval-.5){
+   const steps=Math.max(1,Math.floor((now-last+.5)/interval))
+   last+=steps*interval;t+=steps*interval/1000;draw();progress()
+  }
+ }
+ requestAnimationFrame(tick)
+}
+function play(b){last=performance.now();playing=b;$('pause').textContent=b?'Ⅱ':'▶';$('pause').setAttribute('aria-label',b?'Pausar':'Continuar');if(src===v){if(b)v.play().catch(()=>msg.textContent='Pulsa Pausar y luego Continuar.');else v.pause()}}
 $('pause').onclick=()=>play(!playing)
 function reset(){cache=null;v.pause();v.removeAttribute('src');v.load();if(url)URL.revokeObjectURL(url);src=null;t=0;msg.textContent=''}
 $('demo').onclick=()=>{reset();play(true);size()}
@@ -202,20 +208,156 @@ $('png').onclick=()=>{
  try{full=true;size();c.toBlob(b=>save(b,'png'))}
  finally{full=false;size()}
 }
+// Cada muestra ocupa 1/fps. El tiempo de cálculo no interviene en la película.
+const bytes=(...a)=>new Uint8Array(a)
+const word=n=>bytes(n>>>8,n)
+const long=n=>bytes(n>>>24,n>>>16,n>>>8,n)
+const ascii=s=>new TextEncoder().encode(s)
+const zeros=n=>new Uint8Array(n)
+const join=(...parts)=>{let b=zeros(parts.reduce((n,p)=>n+p.length,0)),k=0;for(const p of parts){b.set(p,k);k+=p.length}return b}
+function mp4(frames,config,w,h,fps){
+ const box=(tag,...parts)=>join(long(8+parts.reduce((n,p)=>n+p.length,0)),ascii(tag),...parts)
+ const atom=(tag,...parts)=>box(tag,long(0),...parts)
+ const n=frames.length,clock=join(zeros(8),long(fps),long(n))
+ const matrix=join(long(65536),zeros(12),long(65536),zeros(12),long(1073741824))
+ const ftyp=box('ftyp',ascii('isom'),long(512),ascii('isomiso2avc1mp41'))
+ const mvhd=atom('mvhd',clock,long(65536),word(256),zeros(10),matrix,zeros(24),long(2))
+ const tkhd=box('tkhd',long(7),zeros(8),long(1),long(0),long(n),zeros(16),matrix,long(w*65536),long(h*65536))
+ const mdhd=atom('mdhd',clock,word(0x55c4),word(0))
+ const hdlr=atom('hdlr',long(0),ascii('vide'),zeros(12),ascii('Video'),bytes(0))
+ const avc=box('avc1',zeros(6),word(1),zeros(16),word(w),word(h),long(72*65536),long(72*65536),long(0),word(1),zeros(32),word(24),word(65535),box('avcC',config))
+ const keys=frames.flatMap((f,i)=>f.key?[long(i+1)]:[])
+ const stbl=box('stbl',atom('stsd',long(1),avc),atom('stts',long(1),long(n),long(1)),
+   atom('stss',long(keys.length),...keys),atom('stsc',long(1),long(1),long(n),long(1)),
+   atom('stsz',long(0),long(n),...frames.map(f=>long(f.data.length))),
+   atom('stco',long(1),long(ftyp.length+8)))
+ const minf=box('minf',box('vmhd',long(1),zeros(8)),box('dinf',atom('dref',long(1),box('url ',long(1)))),stbl)
+ const moov=box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,minf)))
+ return new Blob([ftyp,long(8+frames.reduce((n,f)=>n+f.data.length,0)),ascii('mdat'),...frames.map(f=>f.data),moov],{type:'video/mp4'})
+}
+function webm(frames,w,h,fps){
+ const id=n=>n>0xffffff?long(n):n>0xffff?long(n).slice(1):n>255?word(n):bytes(n)
+ const len=n=>n<127?bytes(128+n):n<16383?word(16384+n):long(0x10000000+n)
+ const element=(tag,...parts)=>join(id(tag),len(parts.reduce((n,p)=>n+p.length,0)),...parts)
+ const num=(t,n)=>element(t,id(n))
+ const header=element(0x1a45dfa3,num(0x4286,1),num(0x42f7,1),num(0x42f2,4),num(0x42f3,8),element(0x4282,ascii('webm')),num(0x4287,4),num(0x4285,2))
+ const duration=zeros(8)
+ new DataView(duration.buffer).setFloat64(0,frames.length*1000/fps)
+ const info=element(0x1549a966,num(0x2ad7b1,1000000),element(0x4d80,ascii('ASCII Studio')),element(0x5741,ascii('ASCII Studio')),element(0x4489,duration))
+ const tracks=element(0x1654ae6b,element(0xae,num(0xd7,1),num(0x73c5,1),num(0x83,1),num(0x23e383,Math.round(1e9/fps)),element(0x86,ascii('V_VP8')),element(0xe0,num(0xb0,w),num(0xba,h))))
+ const parts=[info,tracks],cues=[]
+ let offset=info.length+tracks.length
+ for(let i=0;i<frames.length;i+=fps){
+  const time=i*1000/fps
+  const blocks=frames.slice(i,i+fps).map((f,k)=>element(0xa3,bytes(129),word(Math.round(k*1000/fps)),bytes(f.key?128:0),f.data))
+  const cluster=element(0x1f43b675,num(0xe7,time),...blocks)
+  cues.push(element(0xbb,num(0xb3,time),element(0xb7,num(0xf7,1),num(0xf1,offset))))
+  offset+=cluster.length;parts.push(cluster)
+ }
+ parts.push(element(0x1c53bb6b,...cues))
+ return new Blob([long(0x18538067),len(parts.reduce((n,p)=>n+p.length,0)),...parts],{type:'video/webm'})
+}
+async function webpFrame(){
+ const blob=await new Promise(done=>c.toBlob(done,'image/webp',.84))
+ if(!blob)throw Error('webp')
+ const b=new Uint8Array(await blob.arrayBuffer())
+ for(let j=12;j+8<b.length;){
+  const n=new DataView(b.buffer).getUint32(j+4,true)
+  if(String.fromCharCode(...b.slice(j,j+4))==='VP8 ')return b.slice(j+8,j+8+n)
+  j+=8+n+n%2
+ }
+ throw Error('webp')
+}
+let cancelled=false
+const sleep=ms=>new Promise(ok=>setTimeout(ok,ms))
+async function seekSource(seconds){
+ if(src!==v)return
+ if(!Number.isFinite(v.duration)||v.duration<=0)throw Error('duración')
+ const at=seconds%v.duration
+ if(!v.seeking&&Math.abs(v.currentTime-at)<.00001&&v.readyState>=2)return
+ await new Promise((ok,no)=>{
+  const finish=()=>{clearTimeout(timer);v.removeEventListener('seeked',finish);ok()}
+  const timer=setTimeout(()=>{v.removeEventListener('seeked',finish);no(Error('lectura'))},8000)
+  v.addEventListener('seeked',finish);v.currentTime=at
+ })
+}
+async function encodeClip(fps,seconds,codec){
+ const frames=[],w=c.width,h=c.height,total=fps*seconds
+ let encoder,config,failure,used=0
+ function append(data,key){
+  used+=data.length
+  if(used>100*1024*1024)throw Error('memoria')
+  frames.push({data,key})
+ }
+ try{
+  if(codec){
+   const settings={codec,width:w,height:h,framerate:fps,latencyMode:'realtime',
+     bitrate:Math.min(38000000,Math.max(2500000,Math.round(w*h*fps*.24)))}
+   if(codec!=='vp8')settings.avc={format:'avc'}
+   if(!(await VideoEncoder.isConfigSupported(settings)).supported)throw Error('codec')
+   encoder=new VideoEncoder({error:e=>failure=e,output:(chunk,meta)=>{
+    try{
+     if(chunk.timestamp!==Math.round(frames.length*1e6/fps))throw Error('orden')
+     if(meta?.decoderConfig?.description)config=new Uint8Array(meta.decoderConfig.description)
+     const data=zeros(chunk.byteLength);chunk.copyTo(data);append(data,chunk.type==='key')
+    }catch(e){failure=e}
+   }})
+   encoder.configure(settings)
+  }
+  let update=0
+  for(let i=0;i<total;i++){
+   if(cancelled)throw Error('cancelado')
+   if(failure)throw failure
+   t=i/fps
+   await seekSource(t)
+   draw()
+   if(encoder){
+    const timestamp=Math.round(i*1e6/fps)
+    const frame=new VideoFrame(c,{timestamp,duration:Math.round((i+1)*1e6/fps)-timestamp})
+    try{encoder.encode(frame,{keyFrame:i%fps===0})}finally{frame.close()}
+    if(encoder.encodeQueueSize>5)await encoder.flush()
+   }else append(await webpFrame(),true)
+   if(performance.now()-update>65){
+    msg.textContent='Procesando '+(i+1)+' de '+total+' · '+Math.floor((i+1)*100/total)+' %'
+    update=performance.now()
+    await sleep(0)
+   }
+  }
+  if(encoder)await encoder.flush()
+  if(failure)throw failure
+  if(frames.length!==total||!frames[0].key)throw Error('incompleto')
+  if(!codec||codec==='vp8')return webm(frames,w,h,fps)
+  if(!config)throw Error('config')
+  return mp4(frames,config,w,h,fps)
+ }finally{if(encoder&&encoder.state!=='closed')encoder.close()}
+}
+$('cancelVideo').onclick=()=>{cancelled=true;msg.textContent='Cancelando…'}
 $('rec').onclick=async()=>{
-let stream,parts=[],old=playing
-try{
-let mime=['video/mp4','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))
-if(!mime)throw Error()
-lock(true);$('wall').hidden=true;$('save').hidden=true;playing=false;t=0
-if(src===v){v.pause();if(v.currentTime>0)await new Promise(ok=>{v.onseeked=ok;v.currentTime=0})}
-full=true;size();stream=c.captureStream(+$('fps').value);let r=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.min(30000000,Math.max(4000000,c.width*c.height*5))})
-r.ondataavailable=e=>parts.push(e.data)
-r.onstop=()=>{window.Studio?.awake(false);stream.getTracks().forEach(a=>a.stop());record=null;full=false;lock(false);size();play(old);save(new Blob(parts,{type:mime}),mime.includes('mp4')?'mp4':'webm')}
-r.onerror=()=>parts=[]
-r.start();window.Studio?.awake(true);record=r;start=performance.now();play(true)
-}catch{stream?.getTracks().forEach(a=>a.stop());record=null;full=false;lock(false);size();play(old);msg.textContent='No se pudo grabar. Prueba Chrome con resolución 480.'}}
-
+ const old=playing,oldTime=t,original=v.currentTime,fps=+$('fps').value,seconds=+$('secs').value
+ cancelled=false;play(false);lock(true);$('cancelVideo').hidden=false;$('cancelVideo').disabled=false
+ $('save').hidden=true;$('wall').hidden=true;msg.textContent='Preparando video…'
+ try{
+  window.Studio?.awake(true);full=true;t=0;size()
+  const mb=Math.ceil(c.width/16)*Math.ceil(c.height/16)
+  const level=mb<=3600&&mb*fps<=108000?'1f':mb<=8192&&mb*fps<=245760?'28':mb<=8704&&mb*fps<=522240?'2a':mb*fps<=983040?'33':'34'
+  let blob
+  const codecs=window.VideoEncoder&&window.VideoFrame?['avc1.42E0'+level,'vp8',null]:[null]
+  for(const codec of codecs){
+   try{blob=await encodeClip(fps,seconds,codec);break}
+   catch(e){if(!codec||cancelled||['lectura','duración','memoria'].includes(e.message))throw e}
+  }
+  if(cancelled)throw Error('cancelado')
+  save(blob,blob.type.split('/')[1])
+  msg.textContent='Listo · '+seconds+' s · '+fps+' FPS · '+(seconds*fps)+' fotogramas'
+ }catch(e){
+  msg.textContent=cancelled?'Exportación cancelada.':e.message==='duración'?'No se pudo leer la duración del video. Prueba otro archivo.':'No se pudo exportar. Reduce la resolución o la duración y vuelve a intentarlo.'
+ }finally{
+  window.Studio?.awake(false);$('cancelVideo').hidden=true
+  full=false;t=oldTime;lock(false)
+  if(src===v&&isFinite(original))v.currentTime=original
+  size();last=performance.now();play(old);progress()
+ }
+}
 const tabs=[...document.querySelectorAll('nav button')]
 const panels={framing:[1,2],position:[1],tuning:[2],colors:[4],edges:[2,3],palette:[2,4],letters:[2,3],colorFields:[4],movement:[3]}
 function panel(n){
@@ -248,7 +390,7 @@ $('expand').onclick=()=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').open)document.body.classList.remove('max')})
 const stamp=n=>'00:'+String(Math.floor(n)).padStart(2,'0')
 function progress(){
- const d=Number($('secs').value),pos=record?Math.min(t,d):t%d
+ const d=Number($('secs').value),pos=t%d
  $('time').textContent=stamp(pos)+' / '+stamp(d)
  $('seek').value=1000*pos/d;paint($('seek'))
 }
