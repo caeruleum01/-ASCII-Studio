@@ -1,4 +1,6 @@
-Primera edición de escritorio para Windows 10 y 11 de 64 bits (x64). **Pendiente de prueba manual en una PC.**
+**ASCII Studio 2.0** · Nuevo diseño con herramientas a la izquierda, vista previa ampliable, panel de propiedades, controles de reproducción y menú de exportación.
+
+Edición de escritorio para Windows 10 y 11 de 64 bits (x64). **Pendiente de prueba manual en una PC.**
 
 - Abre fotos y videos locales con Ctrl + O. La vista inicial usa un encuadre horizontal de 16:9.
 - Ajusta los caracteres, el color, el encuadre y el movimiento mientras ves el resultado.

@@ -37,7 +37,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create windows-v0.1.0-preview.1 dist/ASCII-Studio-Windows-x64.exe dist/SHA256.txt --target "$env:GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio para Windows x64 · 0.1.0 · Pendiente de prueba manual" --notes-file windows/NOTES.md
+          gh release create windows-v2.0.0-preview.1 dist/ASCII-Studio-Windows-x64.exe dist/SHA256.txt --target "$env:GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio para Windows x64 · 2.0 · Pendiente de prueba manual" --notes-file windows/NOTES.md
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          gh release view windows-v0.1.0-preview.1 --json isPrerelease,assets --jq '{preview:.isPrerelease,files:[.assets[].name]}'
+          gh release view windows-v2.0.0-preview.1 --json isPrerelease,assets --jq '{preview:.isPrerelease,files:[.assets[].name]}'
           gh api repos/caeruleum01/-ASCII-Studio/releases/latest --jq .tag_name

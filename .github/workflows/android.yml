@@ -26,6 +26,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Comprobar metadatos públicos sin imprimir sus valores
+        continue-on-error: true
+        run: |
+          curl -fsSL "https://api.github.com/users/$GITHUB_REPOSITORY_OWNER" | python3 -c "import sys,json; d=json.load(sys.stdin); print('PROFILE', [k for k in ['name','email','location','bio','company','blog','twitter_username'] if d.get(k)])"
       - name: Build and verify APK
         run: |
           set -eu
@@ -76,32 +80,17 @@ jobs:
                 $('res').value='720';check('9:16',720,1280)
                 if(document.documentElement.scrollWidth>360)throw Error('mobile overflow')
               })
-              const baseline=require('child_process').execFileSync('git',['show','HEAD^:index.html'],{encoding:'utf8'})
-              const old=await b.newPage({viewport:{width:360,height:800}})
-              await old.setContent(baseline)
-              for(const page of [old,p]){
-                const time=await page.evaluate(()=>{
-                  play(false)
-                  const img=document.createElement('canvas')
-                  img.width=1080;img.height=2340
-                  const brush=img.getContext('2d'),grad=brush.createLinearGradient(0,0,1080,2340)
-                  grad.addColorStop(0,'#21304a');grad.addColorStop(1,'#eeacdd')
-                  brush.fillStyle=grad;brush.fillRect(0,0,1080,2340)
-                  src=img;img.naturalWidth=1080;img.naturalHeight=2340
-                  $('ratio').value='9:19.5';$('res').value='1080';$('density').value=120
-                  const times=[]
-                  for(let i=0;i<16;i++){
-                    $('gain').value=110+i
-                    const begin=performance.now()
-                    size();ctx.getImageData(0,0,1,1)
-                    if(i>=4)times.push(performance.now()-begin)
-                  }
-                  return times.sort((a,b)=>a-b)[6]
-                })
-                console.log('BENCH_MS',page===old?'old':'new',time)
+              for(const width of [360,412,900,1440]){
+                await p.setViewportSize({width,height:800})
+                for(const tab of [1,3,4,2]){
+                  await p.click('[data-tab="'+tab+'"]')
+                  if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth||document.querySelector('aside').scrollWidth>document.querySelector('aside').clientWidth+1))throw Error('Overflow '+width+' tab '+tab)
+                }
+                if(width===360||width===1440)await p.screenshot({path:'editor-'+width+'.png'})
               }
-              await old.close()
-              await p.reload()
+              await p.setViewportSize({width:360,height:800})
+              await p.click('#expand');await p.click('#expand')
+              await p.click('#exportBtn')
               await p.selectOption('#secs','3')
               for(const id of ['png','rec']){
                 if(id==='rec')await p.evaluate(()=>{
@@ -122,6 +111,16 @@ jobs:
             }finally{await b.close()}
           })()
           JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Vistas-del-editor
+          path: editor-*.png
+      - name: Publicar Android 2.0 preliminar
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[android-preview]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create android-v2.0.0-preview.1 ASCII-Studio.apk editor-*.png --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio 2.0 · Android · Preliminar" --notes "Nueva interfaz con barra inferior, vista ampliada, controles de reproducción, muestras de color y menú de exportación. Se instala como ASCII Studio 2 junto a la versión estable. Pendiente de prueba en dispositivo físico."
       - name: Publicar versión con sus notas
         if: github.event_name == 'workflow_dispatch' && inputs.tag != ''
         env:

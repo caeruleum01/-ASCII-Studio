@@ -22,7 +22,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y xvfb xauth libfuse2 imagemagick libasound2 libgtk-3-0
-          convert -size 512x512 xc:'#111022' -stroke '#b190ff' -strokewidth 28 -fill none -draw 'polyline 194,194 133,256 194,318 polyline 318,194 379,256 318,318' -stroke '#55eaff' -draw 'line 285,156 228,356' icon.png
+          convert ../docs/logo.png -resize 512x512 icon.png
           npm install --save-dev --save-exact electron@latest electron-builder@latest
           node prepare.cjs
           npx electron-builder --linux AppImage tar.gz --x64 --publish never
@@ -55,6 +55,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create linux-v0.1.0-preview.1 dist/*.AppImage dist/*.tar.gz dist/SHA256SUMS --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio para Linux x86-64 · 0.1.0 · Pendiente de prueba manual" --notes-file NOTES.md
-          gh release view linux-v0.1.0-preview.1 --json isPrerelease,assets --jq '{preview:.isPrerelease,files:[.assets[].name]}'
+          gh release create linux-v2.0.0-preview.1 dist/*.AppImage dist/*.tar.gz dist/SHA256SUMS --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio para Linux x86-64 · 2.0 · Pendiente de prueba manual" --notes-file NOTES.md
+          gh release view linux-v2.0.0-preview.1 --json isPrerelease,assets --jq '{preview:.isPrerelease,files:[.assets[].name]}'
           gh api repos/caeruleum01/-ASCII-Studio/releases/latest --jq .tag_name
