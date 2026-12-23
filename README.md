@@ -1,10 +1,13 @@
 # ASCII Studio
 
-**Android · Versión final 1.2.4**
+| Plataforma | Estado | Descargar |
+| --- | --- | --- |
+| Android 10 o superior | Final · 1.2.4 | [ASCII-Studio.apk](https://github.com/caeruleum01/-ASCII-Studio/releases/download/v1.2.4/ASCII-Studio.apk) |
+| Windows 10 y 11 x64 | Preliminar · 0.1.0 · Pendiente de prueba manual | [ASCII-Studio-Windows-x64.exe](https://github.com/caeruleum01/-ASCII-Studio/releases/download/windows-v0.1.0-preview.1/ASCII-Studio-Windows-x64.exe) |
 
 Crea fondos animados con caracteres ASCII, binarios y hexadecimales. El procesamiento se hace en el dispositivo, sin subir fotos ni videos.
 
-**[Descargar ASCII-Studio.apk](https://github.com/caeruleum01/-ASCII-Studio/releases/latest/download/ASCII-Studio.apk)** · [Historial de versiones](https://github.com/caeruleum01/-ASCII-Studio/releases)
+[Historial de versiones](https://github.com/caeruleum01/-ASCII-Studio/releases)
 
 ## Android 10 o superior
 
@@ -18,7 +21,7 @@ La app elige MP4 o WebM según el soporte del dispositivo. Para reducir la carga
 
 **Si ya tienes la 1.2.4, puedes seguir usándola.** Las tres versiones publicadas se firmaron con claves distintas. Para pasar de una anterior a la final, guarda primero tus creaciones en Descargas y desinstala la anterior. La desinstalación borra la copia interna del fondo.
 
-## Historial de versiones
+## Historial de Android
 
 - [1.2.4 · Versión final para Android](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v1.2.4) — Vista previa más ágil, menos trabajo al mover los controles y exportación a la resolución elegida.
 - [1.1.3 · Formatos y edición](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v1.1.3) — Medidas personalizadas, encuadre, colores, realce de bordes y hasta 240 columnas.
@@ -30,11 +33,27 @@ Elige 9:19.5 y lado corto 1080 para obtener 1080 × 2340. Original conserva la p
 
 Detalle controla las columnas de texto. Para distinguir contornos aumenta Realzar bordes. Ajusta el tono y la saturación, o elige el color de los caracteres y el fondo. Restablecer imagen conserva el formato.
 
-## Computadora
+## Windows x64 · Pendiente de prueba manual
+
+[Notas de la versión y suma SHA-256](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/windows-v0.1.0-preview.1)
+
+1. Descarga **ASCII-Studio-Windows-x64.exe** y ábrelo. El ejecutable incluye .NET y requiere [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). No tiene firma digital.
+2. Pulsa **Ctrl + O** para importar una foto o un video. El editor comienza en 16:9 con 144 columnas. Para obtener 1920 × 1080, selecciona 1080 como lado corto.
+3. Ajusta la vista previa y elige **Foto PNG** o **Crear video**. Cuando el archivo esté listo, pulsa **Ctrl + S** o **Guardar** para elegir la carpeta.
+
+La exportación de video usa MP4 o WebM según el equipo. Para reproducirlo como fondo de escritorio necesitas una aplicación de fondos animados. La opción de aplicar directamente el fondo está disponible en Android.
+
+El [flujo de Windows](.github/workflows/windows.yml) abre el ejecutable y comprueba que pueda exportar e importar PNG y video a 1280 × 720. Quedan por probar manualmente los diálogos de archivos y el rendimiento en distintos equipos.
+
+## Versión para navegador
 
 Descarga [index.html](https://github.com/caeruleum01/-ASCII-Studio/raw/refs/heads/main/index.html) y ábrelo en un navegador moderno con MediaRecorder. Funciona sin servidor.
 
-## Compilación
+## Compilación de Windows
+
+Con el SDK de .NET 8 en Windows, ejecuta `dotnet publish windows/Studio.csproj -c Release -o dist` desde la raíz del proyecto. El ejecutable se genera en `dist`.
+
+## Compilación de Android
 
 El [flujo de Android](.github/workflows/android.yml) usa JDK 17, Android SDK 35 y Build Tools 35.0.0. Comprueba la firma del APK y la exportación de imágenes y videos en Chromium. Cada compilación genera su propia clave y se guarda en Actions. Los APK publicados en Releases se conservan por separado.
 
