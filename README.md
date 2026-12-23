@@ -20,8 +20,8 @@ Convierte fotos y videos en fondos de pantalla hechos con caracteres. Elige una 
 | Plataforma | Estado | Descargar |
 | --- | --- | --- |
 | Android 10 o superior | Estable · 2.0.1 | [ASCII-Studio.apk](https://github.com/caeruleum01/-ASCII-Studio/releases/download/v2.0.1/ASCII-Studio.apk) |
-| Windows 10 y 11 x64 | Preliminar · 2.0 · Pendiente de prueba manual | [ASCII-Studio-Windows-x64.exe](https://github.com/caeruleum01/-ASCII-Studio/releases/download/windows-v2.0.0-preview.1/ASCII-Studio-Windows-x64.exe) |
-| Linux x86-64 | Preliminar · 2.0 · Pendiente de prueba manual | [AppImage](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v2.0.0-preview.1/ASCII-Studio-Linux-x86_64.AppImage) · [tar.gz](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v2.0.0-preview.1/ASCII-Studio-Linux-x86_64.tar.gz) |
+| Windows 10 y 11 x64 | Preliminar · 2.0.1 · Pendiente de prueba manual | [ASCII-Studio-Windows-x64.exe](https://github.com/caeruleum01/-ASCII-Studio/releases/download/windows-v2.0.1-preview.1/ASCII-Studio-Windows-x64.exe) |
+| Linux x86-64 | Preliminar · 2.0.1 · Pendiente de prueba manual | [AppImage](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v2.0.1-preview.1/ASCII-Studio-Linux-x86_64.AppImage) · [tar.gz](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v2.0.1-preview.1/ASCII-Studio-Linux-x86_64.tar.gz) |
 
 [Historial de versiones](https://github.com/caeruleum01/-ASCII-Studio/releases)
 
@@ -29,11 +29,22 @@ Convierte fotos y videos en fondos de pantalla hechos con caracteres. Elige una 
 
 En el teléfono, usa la barra inferior para alternar entre **Formato**, **Ajustes**, **Texto** y **Color**. En el escritorio, las herramientas están a la izquierda y las propiedades a la derecha. Amplía la vista previa con el icono situado junto a la barra de reproducción.
 
-En Android 2.0.1 y en el editor web, abre **Exportar** para elegir el movimiento, la duración y los FPS. Hay siete opciones disponibles, de 12 a 90 FPS. La opción inicial es 30 FPS. En las descargas de escritorio 2.0 preliminares, el límite sigue siendo 30 FPS.
+En Android, Windows y Linux 2.0.1 y en el editor web, abre **Exportar** para elegir el movimiento, la duración y los FPS. Hay siete opciones disponibles, de 12 a 90 FPS. La opción inicial es 30 FPS. Si en el escritorio solo aparece hasta 30 FPS, comprueba que abriste la descarga 2.0.1.
 
-La exportación de Android 2.0.1 procesa cada fotograma con su tiempo de reproducción. Un clip de tres segundos a 60 FPS contiene 180 fotogramas, aunque tarde más en crearse. Si el original tiene menos FPS, pueden repetirse cuadros. La aplicación no interpola el movimiento. Para empezar, usa 720p, 60 FPS y tres segundos. Si el reproductor pierde fluidez, reduce la resolución o los FPS. La exportación tiene un límite de 100 MiB de datos de video.
+La exportación de la versión 2.0.1 procesa cada fotograma con su tiempo de reproducción. Un clip de tres segundos a 60 FPS contiene 180 fotogramas, aunque tarde más en crearse. Si el original tiene menos FPS, pueden repetirse cuadros. La aplicación no interpola el movimiento. Para empezar, usa 720p, 60 FPS y tres segundos. Si el reproductor pierde fluidez, reduce la resolución o los FPS. La exportación tiene un límite de 100 MiB de datos de video.
 
 [Vista móvil](https://github.com/caeruleum01/-ASCII-Studio/releases/download/v2.0.1/editor-360.png) · [Vista ancha](https://github.com/caeruleum01/-ASCII-Studio/releases/download/v2.0.1/editor-1440.png) · [Notas de Android 2.0.1](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v2.0.1)
+
+### Comprobación de video en escritorio
+
+Las pruebas de la versión 2.0.1 abren el ejecutable de Windows y el contenido extraído de los dos paquetes de Linux. Exportan la animación Eclipse a 60 FPS, vuelven a importar el video y lo exportan a 90 FPS. FFprobe decodifica ambos resultados para comprobar cada marca de tiempo.
+
+| Resolución | Duración | FPS | Fotogramas |
+| --- | --- | --- | --- |
+| 1280 × 720 | 3 segundos | 60 | 180 |
+| 1280 × 720 | 3 segundos | 90 | 270 |
+
+Estas mediciones comprueban los tiempos del archivo. La fluidez al reproducirlo también depende del equipo y de la pantalla.
 
 ## Galería
 
@@ -77,7 +88,7 @@ Detalle controla las columnas de texto. Para distinguir contornos aumenta Realza
 
 ## Windows x64 · Pendiente de prueba manual
 
-[Notas de la versión y suma SHA-256](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/windows-v2.0.0-preview.1)
+[Notas de la versión y suma SHA-256](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/windows-v2.0.1-preview.1)
 
 1. Descarga **ASCII-Studio-Windows-x64.exe** y ábrelo. El ejecutable incluye .NET y requiere [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). No tiene firma digital.
 2. Pulsa **Ctrl + O** para importar una foto o un video. El editor comienza en 16:9 con 144 columnas. Para obtener 1920 × 1080, selecciona 1080 como lado corto.
@@ -89,7 +100,7 @@ El [flujo de Windows](.github/workflows/windows.yml) abre el ejecutable y compru
 
 ## Linux x86-64 · Pendiente de prueba manual
 
-[Notas de la versión y sumas SHA-256](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/linux-v2.0.0-preview.1)
+[Notas de la versión y sumas SHA-256](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/linux-v2.0.1-preview.1)
 
 Los dos paquetes contienen el mismo editor e incluyen Electron. Están dirigidos a escritorios Linux de 64 bits con procesador Intel o AMD. Elige un solo formato.
 
