@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v1.2.4"><img alt="Versión estable de Android 1.2.4" src="https://img.shields.io/badge/Android-1.2.4-8c68eb?style=flat-square"></a>
+  <a href="https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v2.0.1"><img alt="Versión estable de Android 2.0.1" src="https://img.shields.io/badge/Android-2.0.1-8c68eb?style=flat-square"></a>
   <a href="https://github.com/caeruleum01/-ASCII-Studio/releases"><img alt="Windows y Linux en versión preliminar" src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux-preliminar-54dafa?style=flat-square"></a>
   <a href="https://github.com/caeruleum01/-ASCII-Studio/releases"><img alt="Descargas totales" src="https://img.shields.io/github/downloads/caeruleum01/-ASCII-Studio/total?label=Descargas&color=7746ed&style=flat-square"></a>
   <a href="LICENSE"><img alt="Licencia MIT" src="https://img.shields.io/badge/Licencia-MIT-54dafa?style=flat-square"></a>
@@ -19,20 +19,21 @@ Convierte fotos y videos en fondos de pantalla hechos con caracteres. Elige una 
 
 | Plataforma | Estado | Descargar |
 | --- | --- | --- |
-| Android 10 o superior | Final · 1.2.4 | [ASCII-Studio.apk](https://github.com/caeruleum01/-ASCII-Studio/releases/download/v1.2.4/ASCII-Studio.apk) |
-| Android 10 o superior | 2.0 · Preliminar | [ASCII Studio 2 · APK](https://github.com/caeruleum01/-ASCII-Studio/releases/download/android-v2.0.0-preview.1/ASCII-Studio.apk) |
+| Android 10 o superior | Estable · 2.0.1 | [ASCII-Studio.apk](https://github.com/caeruleum01/-ASCII-Studio/releases/download/v2.0.1/ASCII-Studio.apk) |
 | Windows 10 y 11 x64 | Preliminar · 2.0 · Pendiente de prueba manual | [ASCII-Studio-Windows-x64.exe](https://github.com/caeruleum01/-ASCII-Studio/releases/download/windows-v2.0.0-preview.1/ASCII-Studio-Windows-x64.exe) |
 | Linux x86-64 | Preliminar · 2.0 · Pendiente de prueba manual | [AppImage](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v2.0.0-preview.1/ASCII-Studio-Linux-x86_64.AppImage) · [tar.gz](https://github.com/caeruleum01/-ASCII-Studio/releases/download/linux-v2.0.0-preview.1/ASCII-Studio-Linux-x86_64.tar.gz) |
 
 [Historial de versiones](https://github.com/caeruleum01/-ASCII-Studio/releases)
 
-## Interfaz 2.0
+## Interfaz 2.0 y exportación
 
 En el teléfono, usa la barra inferior para alternar entre **Formato**, **Ajustes**, **Texto** y **Color**. En el escritorio, las herramientas están a la izquierda y las propiedades a la derecha. Amplía la vista previa con el icono situado junto a la barra de reproducción.
 
-Abre **Exportar** para elegir el movimiento, la duración y la frecuencia de grabación. Los valores de 12, 20, 24 o 30 FPS son objetivos. El resultado depende de la resolución y la velocidad del equipo.
+En Android 2.0.1 y en el editor web, abre **Exportar** para elegir el movimiento, la duración y los FPS. Hay siete opciones disponibles, de 12 a 90 FPS. La opción inicial es 30 FPS. En las descargas de escritorio 2.0 preliminares, el límite sigue siendo 30 FPS.
 
-[Vista móvil](https://github.com/caeruleum01/-ASCII-Studio/releases/download/android-v2.0.0-preview.1/editor-360.png) · [Vista ancha](https://github.com/caeruleum01/-ASCII-Studio/releases/download/android-v2.0.0-preview.1/editor-1440.png) · [Notas de Android 2.0](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/android-v2.0.0-preview.1)
+La exportación de Android 2.0.1 procesa cada fotograma con su tiempo de reproducción. Un clip de tres segundos a 60 FPS contiene 180 fotogramas, aunque tarde más en crearse. Si el original tiene menos FPS, pueden repetirse cuadros. La aplicación no interpola el movimiento. Para empezar, usa 720p, 60 FPS y tres segundos. Si el reproductor pierde fluidez, reduce la resolución o los FPS. La exportación tiene un límite de 100 MiB de datos de video.
+
+[Vista móvil](https://github.com/caeruleum01/-ASCII-Studio/releases/download/v2.0.1/editor-360.png) · [Vista ancha](https://github.com/caeruleum01/-ASCII-Studio/releases/download/v2.0.1/editor-1440.png) · [Notas de Android 2.0.1](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v2.0.1)
 
 ## Galería
 
@@ -48,22 +49,23 @@ Para reproducir los ejemplos, importa [el paisaje original](docs/luna.webp) y el
 
 ## Android 10 o superior
 
-**ASCII Studio 2** se instala por separado y puede convivir con Android 1.2.4. Las dos aplicaciones guardan sus fondos internos por separado.
+**ASCII Studio 2.0.1** se instala junto a la versión 1.2.4 y la vista previa 2.0. Puedes conservarlas mientras revisas tus fondos. Las copias internas se guardan por separado.
 
 1. Instala el APK. Mantén actualizado Android System WebView.
 2. Abre la animación Eclipse o importa una foto o un video. Usa Imagen completa para evitar recortes o Rellenar para cubrir la pantalla. Ajusta zoom y posición.
 3. Selecciona vertical, 720 y 80 columnas para comenzar. Ajusta brillo, paleta y movimiento.
-4. En la versión 2.0 abre **Exportar**. Pulsa **Crear video** y deja el editor visible. El resultado se graba en tiempo real sin audio. Los clips cortos se repiten.
+4. Abre **Exportar**, selecciona la duración y los FPS y pulsa **Crear video**. Deja el editor visible hasta que termine el proceso. El video se guarda sin audio. Los clips cortos se repiten.
 5. Pulsa **Guardar** para conservar una copia en Descargas o **Aplicar como fondo animado** para abrir el selector del sistema. Aplicar otro video reemplaza la copia interna aunque canceles la vista previa.
 
 La app elige MP4 o WebM según el soporte del dispositivo. Para reducir la carga baja las columnas y la resolución. Los controles de fondo y guardado directo son exclusivos de Android.
 
-**Si ya tienes la 1.2.4, puedes seguir usándola.** Las versiones 1.x de Android se firmaron con claves distintas. Para pasar de una anterior a la final, guarda primero tus creaciones en Descargas y desinstala la anterior. La desinstalación borra la copia interna del fondo.
+Antes de desinstalar una versión anterior, guarda tus creaciones en Descargas. Al desinstalar se borra la copia interna del fondo.
 
 ## Historial de Android
 
+- [2.0.1 · Estable](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v2.0.1) — Exportación fotograma por fotograma, hasta 90 FPS, progreso y cancelación.
 - [2.0 · Preliminar](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/android-v2.0.0-preview.1) — Nueva interfaz táctil, muestras de color y controles de reproducción y exportación.
-- [1.2.4 · Versión final para Android](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v1.2.4) — Vista previa más ágil, menos trabajo al mover los controles y exportación a la resolución elegida.
+- [1.2.4 · Rendimiento](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v1.2.4) — Vista previa más ágil, menos trabajo al mover los controles y exportación a la resolución elegida.
 - [1.1.3 · Formatos y edición](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v1.1.3) — Medidas personalizadas, encuadre, colores, realce de bordes y hasta 240 columnas.
 - [1.0.2 · Primera versión](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/v1.0.2) — Conversión de fotos y videos, exportación y fondos animados en Android.
 
@@ -112,7 +114,7 @@ El [flujo de Linux](.github/workflows/linux.yml) abre el contenido extraído del
 
 ## Versión para navegador
 
-Descarga [index.html](https://github.com/caeruleum01/-ASCII-Studio/raw/refs/heads/main/index.html) y ábrelo en un navegador moderno con MediaRecorder. Funciona sin servidor.
+Descarga [index.html](https://github.com/caeruleum01/-ASCII-Studio/raw/refs/heads/main/index.html) y ábrelo en un navegador moderno compatible con Canvas y WebCodecs o WebP. Funciona sin servidor.
 
 ## Desarrollo
 
