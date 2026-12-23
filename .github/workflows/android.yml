@@ -49,8 +49,29 @@ jobs:
               const p=await b.newPage({viewport:{width:360,height:800}})
               p.on('pageerror',e=>{throw e})
               await p.goto('file://'+process.cwd()+'/index.html')
+              await p.evaluate(()=>{
+                const check=(r,w,h)=>{
+                  $('ratio').value=r;size()
+                  if(c.width!==w||c.height!==h)throw Error(r+' '+c.width+'x'+c.height)
+                }
+                $('res').value='1080'
+                check('9:19.5',1080,2340)
+                check('9:20',1080,2400)
+                check('32:9',3840,1080)
+                $('res').value='2160'
+                check('16:9',3840,2160)
+                $('cw').value=801;$('ch').value=1200
+                check('Personalizado',802,1200)
+                $('res').value='720';check('9:16',720,1280)
+                if(document.documentElement.scrollWidth>360)throw Error('mobile overflow')
+              })
               await p.selectOption('#secs','3')
               for(const id of ['png','rec']){
+                if(id==='rec')await p.evaluate(()=>{
+                  const before=c.toDataURL()
+                  $('color').selectedIndex=5;$('edge').value=140;$('sat').value=60;$('hue').value=45;$('zoom').value=120;size()
+                  if(before===c.toDataURL())throw Error('no change')
+                })
                 await p.click('#'+id)
                 await p.waitForSelector('#save:visible',{timeout:15000})
                 const [file]=await Promise.all([p.waitForEvent('download'),p.click('#save')])
@@ -62,8 +83,8 @@ jobs:
           })()
           JS
       - name: Publish test build
-        if: github.run_number == 2 || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[release]') || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v1.0.${{ github.run_number }}" ASCII-Studio.apk --target "$GITHUB_SHA" --title "ASCII Studio · Android" --notes "APK de prueba para Android 10+. Firma temporal. Guarda tus videos antes de desinstalar para cambiar de versión."
+          gh release create "v1.1.${{ github.run_number }}" ASCII-Studio.apk --target "$GITHUB_SHA" --title "ASCII Studio · Android" --notes "APK de prueba para Android 10+. Firma temporal. Guarda tus videos antes de desinstalar para cambiar de versión."
