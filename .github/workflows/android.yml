@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -52,7 +54,7 @@ jobs:
               await p.evaluate(()=>{
                 const check=(r,w,h)=>{
                   $('ratio').value=r;size()
-                  if(c.width!==w||c.height!==h)throw Error(r+' '+c.width+'x'+c.height)
+                  if(outW!==w||outH!==h)throw Error(r+' '+c.width+'x'+c.height)
                 }
                 $('res').value='1080'
                 check('9:19.5',1080,2340)
@@ -65,6 +67,32 @@ jobs:
                 $('res').value='720';check('9:16',720,1280)
                 if(document.documentElement.scrollWidth>360)throw Error('mobile overflow')
               })
+              const baseline=require('child_process').execFileSync('git',['show','HEAD^:index.html'],{encoding:'utf8'})
+              const old=await b.newPage({viewport:{width:360,height:800}})
+              await old.setContent(baseline)
+              for(const page of [old,p]){
+                const time=await page.evaluate(()=>{
+                  play(false)
+                  const img=document.createElement('canvas')
+                  img.width=1080;img.height=2340
+                  const brush=img.getContext('2d'),grad=brush.createLinearGradient(0,0,1080,2340)
+                  grad.addColorStop(0,'#21304a');grad.addColorStop(1,'#eeacdd')
+                  brush.fillStyle=grad;brush.fillRect(0,0,1080,2340)
+                  src=img;img.naturalWidth=1080;img.naturalHeight=2340
+                  $('ratio').value='9:19.5';$('res').value='1080';$('density').value=120
+                  const times=[]
+                  for(let i=0;i<16;i++){
+                    $('gain').value=110+i
+                    const begin=performance.now()
+                    size();ctx.getImageData(0,0,1,1)
+                    if(i>=4)times.push(performance.now()-begin)
+                  }
+                  return times.sort((a,b)=>a-b)[6]
+                })
+                console.log('BENCH_MS',page===old?'old':'new',time)
+              }
+              await old.close()
+              await p.reload()
               await p.selectOption('#secs','3')
               for(const id of ['png','rec']){
                 if(id==='rec')await p.evaluate(()=>{
@@ -78,6 +106,9 @@ jobs:
                 console.log(file.suggestedFilename())
                 await p.setInputFiles('#file', {name:file.suggestedFilename(),mimeType:await p.evaluate(()=>fetch(document.querySelector('#save').href).then(r=>r.blob()).then(b=>b.type)),buffer:require('fs').readFileSync(await file.path())})
                 await p.waitForFunction(()=>src && !loading,null,{timeout:10000})
+                await p.evaluate(()=>{
+                  if((src.videoWidth||src.naturalWidth)!==720||(src.videoHeight||src.naturalHeight)!==1280)throw Error('export resolution')
+                })
               }
             }finally{await b.close()}
           })()
@@ -87,4 +118,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v1.1.${{ github.run_number }}" ASCII-Studio.apk --target "$GITHUB_SHA" --title "ASCII Studio · Android" --notes "APK de prueba para Android 10+. Firma temporal. Guarda tus videos antes de desinstalar para cambiar de versión."
+          gh release create "v1.2.${{ github.run_number }}" ASCII-Studio.apk --target "$GITHUB_SHA" --title "ASCII Studio · Android" --notes "APK de prueba para Android 10+. Firma temporal. Guarda tus videos antes de desinstalar para cambiar de versión."
