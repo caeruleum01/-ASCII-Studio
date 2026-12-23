@@ -1,0 +1,28 @@
+name: Galería del repositorio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/galeria.cjs', 'docs/logo.png', 'docs/luna.webp']
+permissions:
+  contents: write
+jobs:
+  galeria:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generar ejemplos con ASCII Studio
+        run: |
+          mkdir frames
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          node docs/galeria.cjs
+          sudo apt-get update -qq
+          sudo apt-get install -y imagemagick
+          convert -delay 12 -loop 0 frames/*.png -layers Optimize docs/portada.gif
+          identify 'docs/portada.gif[0]' docs/*.png
+      - name: Guardar la galería
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/portada.gif docs/violeta.png docs/binario.png docs/hexadecimal.png
+          git diff --cached --quiet || (git commit -m "Actualizar ejemplos de ASCII Studio [skip ci]" && git push origin HEAD:main)
