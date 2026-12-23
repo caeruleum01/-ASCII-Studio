@@ -1,0 +1,9 @@
+**Linux x86-64 · Versión preliminar, pendiente de prueba manual.**
+
+Editor local con vista previa, controles de color, detalle y encuadre. Importa fotos o videos con Ctrl + O y guarda el resultado con Ctrl + S. Exporta PNG o video sin audio. La aplicación crea el archivo y el entorno de escritorio se encarga de mostrarlo como fondo.
+
+- **AppImage** — Dale permiso de ejecución y ábrelo como usuario normal.
+- **tar.gz** — Extrae la carpeta completa y ejecuta `ascii-studio` desde ella si prefieres evitar el montaje del AppImage.
+- **SHA256SUMS** — Sumas de verificación de ambos archivos.
+
+El flujo automático prueba el editor de ambos paquetes en Ubuntu con pantalla virtual. Queda pendiente probarlo en equipos físicos, en Arch, Debian y Fedora, y en sesiones Wayland.

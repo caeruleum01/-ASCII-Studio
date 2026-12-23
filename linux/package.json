@@ -1,0 +1,28 @@
+{
+  "name": "ascii-studio",
+  "version": "0.1.0",
+  "description": "Editor local de fondos ASCII para Linux",
+  "author": "caeruleum01",
+  "private": true,
+  "main": "main.cjs",
+  "build": {
+    "appId": "dev.caeruleum.asciistudio",
+    "productName": "ASCII Studio",
+    "artifactName": "ASCII-Studio-Linux-x86_64.${ext}",
+    "linux": {
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ],
+      "category": "Graphics",
+      "executableName": "ascii-studio",
+      "icon": "icon.png"
+    },
+    "files": [
+      "main.cjs",
+      "editor.html",
+      "check.js",
+      "icon.png"
+    ]
+  }
+}

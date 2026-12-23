@@ -1,0 +1,60 @@
+name: Linux x86-64
+on:
+  push:
+    branches: [main]
+    paths: ['linux/**', 'index.html', '.github/workflows/linux.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: linux
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Empaquetar para Linux
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libfuse2 imagemagick libasound2 libgtk-3-0
+          convert -size 512x512 xc:'#111022' -stroke '#b190ff' -strokewidth 28 -fill none -draw 'polyline 194,194 133,256 194,318 polyline 318,194 379,256 318,318' -stroke '#55eaff' -draw 'line 285,156 228,356' icon.png
+          npm install --save-dev --save-exact electron@latest electron-builder@latest
+          node prepare.cjs
+          npx electron-builder --linux AppImage tar.gz --x64 --publish never
+      - name: Verificar ambos paquetes con pantalla virtual
+        run: |
+          cd dist
+          sha256sum *.AppImage *.tar.gz > SHA256SUMS
+          chmod +x *.AppImage
+          ./*.AppImage --appimage-extract > /dev/null
+          mkdir unpacked
+          tar xzf *.tar.gz -C unpacked
+          binary=$(find unpacked -type f -name ascii-studio -print -quit)
+          test -n "$binary"
+          for exe in ./squashfs-root/AppRun "$binary"; do
+            echo "Checking $exe"
+            timeout 75s xvfb-run -a "$exe" --check | tee result.log
+            grep -q 'PASS Linux image/png 1280x720,\? .*video/' result.log
+          done
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Linux-x86_64
+          path: |
+            linux/dist/*.AppImage
+            linux/dist/*.tar.gz
+            linux/dist/SHA256SUMS
+            linux/package-lock.json
+      - name: Publicar versión preliminar
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[linux-preview]')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create linux-v0.1.0-preview.1 dist/*.AppImage dist/*.tar.gz dist/SHA256SUMS --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio para Linux x86-64 · 0.1.0 · Pendiente de prueba manual" --notes-file NOTES.md
+          gh release view linux-v0.1.0-preview.1 --json isPrerelease,assets --jq '{preview:.isPrerelease,files:[.assets[].name]}'
+          gh api repos/caeruleum01/-ASCII-Studio/releases/latest --jq .tag_name
