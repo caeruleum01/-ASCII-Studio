@@ -60,6 +60,7 @@ void main(){
    if(kind==2)u=.48+.24*sin(z.y*14.+t+3.*sin(6.*z.x-t*.63))+.28*cos(7.*z.x+t*.7+sin(z.y*9.+t));
    if(kind==3)u=pow(.5+.5*cos(29.*r-t*2.+3.*sin(atan(z.y,z.x)*4.+t*.7+r*9.)),4.);
    if(kind==4)u=pow(.5+.5*sin(17.*z.x+2.*sin(z.y*5.+t)+t*.8),3.)*(.5+.5*cos(8.*z.y+t*.9));
+   u=clamp(u,0.,1.);
    dye=(kind==2?vec3(.85*u,.95,1.):kind==3?vec3(1.,.4+.45*u,.23):vec3(.35,1.,.68))*u;
    raw=vec3(u,.3*u,1.-.5*u);
   }

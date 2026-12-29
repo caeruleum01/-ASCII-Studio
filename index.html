@@ -543,6 +543,7 @@ function animateGrid(o,now,encode=false){
    if(kind===2)u=.48+.24*Math.sin(y*14+t+3*Math.sin(6*x-t*.63))+.28*Math.cos(7*x+t*.7+Math.sin(y*9+t))
    if(kind===3){const rad=Math.hypot(x,y);u=(.5+.5*Math.cos(29*rad-t*2+3*Math.sin(Math.atan2(y,x)*4+t*.7+rad*9)))**4}
    if(kind===4)u=(.5+.5*Math.sin(17*x+2*Math.sin(y*5+t)+t*.8))**3*(.5+.5*Math.cos(8*y+t*.9))
+   u=Math.max(0,Math.min(1,u))
    r=255*u*(kind===2?.85*u:kind===3?1:.35);g=255*u*(kind===2?.95:kind===3?.4+.45*u:1);b=255*u*(kind===2?1:kind===3?.23:.68)
    a=255*u;d=76.5*u;e=255*(1-.5*u)
   }
