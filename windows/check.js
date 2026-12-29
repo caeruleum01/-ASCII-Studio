@@ -66,7 +66,14 @@
  $('liveMode').click()
  if(active.kind!==1)throw Error('Video interactivo')
  await wait(()=>!v.paused&&v.readyState>=2)
- if(!animateGrid(active,performance.now()).length)throw Error('Video vacío')
+ $('videoLight').value='40'
+ $('videoLight').oninput()
+ let visible=false
+ for(let i=0;i<30&&!visible;i++){
+  await new Promise(resolve=>setTimeout(resolve,70))
+  visible=animateGrid(active,performance.now()).length>0
+ }
+ if(!visible)throw Error('Video vacío, luz máxima '+sampler.getImageData(0,0,active.w,active.h).data.reduce((m,x,i)=>i%4===3?m:Math.max(m,x),0))
  $('freeze').click()
  if(active.kind||!v.paused)throw Error('Fotograma')
  return {summary:results.join(', '),clips}

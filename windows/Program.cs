@@ -87,6 +87,7 @@ partial class Studio : Form
                 .Replace("9/19.5","16/9")
                 .Replace("w=72,h=88","w=144,h=46")
                 .Replace("(i-w/2)/w,y=(j-h/2)/w","(i-w/2)/55,y=(j-h/2)/55")
+                .Replace("u=(r*.3+g*.59+b*.11)/255","u=(r*.3+g*.59+b*.11)/255;const exposure=Math.pow(2,+$('videoLight').value/10);u=Math.min(1,u*exposure);r=Math.min(255,r*exposure);g=Math.min(255,g*exposure);b=Math.min(255,b*exposure)")
                 .Replace("c.width=225;c.height=245","c.width=320;c.height=180")
                 .Replace("Se guarda la cuadrícula", "El video se guarda como captura. Se guarda la cuadrícula")
                 .Replace("Al aplicar se sustituye la escena interactiva de esta beta, incluso si después cancelas el selector del sistema.","Para quitar el fondo, usa el icono junto al reloj.");

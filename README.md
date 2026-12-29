@@ -16,7 +16,7 @@ Descarga **ASCII-Studio-Windows-x64.exe** para Windows 10 u 11 de 64 bits. Inclu
 ### Cambios y límites
 
 - La edición de Windows incorpora un visor de escritorio experimental y un diseño horizontal. Usa Canvas en WebView2. La integración depende de la capa WorkerW de Explorer, que puede cambiar entre versiones. Si no encuentra una capa compatible, el editor se mantiene disponible. Queda pendiente probar esta integración en equipos físicos.
-- Los videos interactivos se reproducen en bucle sin audio con sus colores de origen. Puedes elegir Fotograma para usar el resultado fijo del editor. Al guardar un video como escena se conserva una captura.
+- Los videos interactivos se reproducen en bucle sin audio con sus colores de origen. Ajusta Luz de video si la imagen queda demasiado oscura. Puedes elegir Fotograma para usar el resultado fijo del editor. Al guardar un video como escena se conserva una captura.
 - Guarda proyectos .asciistudio con **Ctrl + S** en Interactivo. Para intercambiarlos con Android usa **Galería → Abrir proyecto**. Las escenas contienen colores y caracteres que pueden revelar la imagen de origen.
 - El editor mantiene la exportación de PNG y video hasta 90 FPS. El rendimiento del fondo depende del equipo. Para empezar recomendamos Equilibrado.
 - Las pruebas automáticas ejercitan el ejecutable, el visor sobre una ventana de prueba, las coordenadas simuladas del ratón, los efectos, la galería y la exportación a 60 y 90 FPS.

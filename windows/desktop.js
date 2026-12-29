@@ -23,8 +23,18 @@ document.head.append(style)
 $('apply').textContent='Usar de fondo'
 $('apply').onclick=()=>desk.postMessage('apply')
 $('gallery').querySelector('p').textContent='Fondos infinitos · Elige una escena y mueve el ratón para probarla.'
+const light=document.createElement('label')
+light.className='slider'
+light.hidden=true
+light.innerHTML='Luz de video<input id="videoLight" type="range" min="-15" max="40" value="10"><output id="lightValue">2×</output>'
+$('notice').after(light)
+$('videoLight').oninput=()=>{
+ $('lightValue').textContent=Math.pow(2,+$('videoLight').value/10).toFixed(1)+'×'
+ rerender=true
+}
 const originalLoad=loadScene
 loadScene=o=>{
+ light.hidden=o.kind!==1
  originalLoad(o)
  $('notice').textContent=o.kind===1?'Video en bucle sin audio. Guardar escena conserva un fotograma.':'Mueve el ratón sobre la escena. El icono junto al reloj permite quitar el fondo.'
 }
