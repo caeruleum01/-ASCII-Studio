@@ -10,6 +10,8 @@ import android.util.Base64;
 import java.io.*;
 public class Studio extends Activity {
  WebView view;
+ volatile Uri media;
+ boolean choosingProject;
  ValueCallback<Uri[]> pending;
  public void onCreate(Bundle b){
   super.onCreate(b);
@@ -33,6 +35,7 @@ public class Studio extends Activity {
     if(pending!=null)pending.onReceiveValue(null);
     pending=cb;
     boolean project=java.util.Arrays.toString(params.getAcceptTypes()).contains("application/json")||java.util.Arrays.toString(params.getAcceptTypes()).contains("asciistudio");
+    choosingProject=project;
     Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
       .putExtra(Intent.EXTRA_MIME_TYPES,project?new String[]{"*/*"}:new String[]{"image/*","video/*"});
     try{startActivityForResult(pick,10);}catch(Exception e){pending=null;cb.onReceiveValue(null);}
@@ -47,6 +50,7 @@ public class Studio extends Activity {
  protected void onActivityResult(int code,int result,Intent data){
   super.onActivityResult(code,result,data);
   if(code==10&&pending!=null){
+   if(!choosingProject&&result==RESULT_OK&&data!=null)media=data.getData();
    pending.onReceiveValue(result==RESULT_OK&&data!=null&&data.getData()!=null?new Uri[]{data.getData()}:null);pending=null;
   }
  }
@@ -63,8 +67,19 @@ public class Studio extends Activity {
   }
   @JavascriptInterface public boolean setScene(String json){
    try{
-    new Interactive.Scene(json);
-    if(!getSharedPreferences("interactive",0).edit().putString("scene",json).commit())return false;
+    Interactive.Scene scene=new Interactive.Scene(json);
+    SharedPreferences pref=getSharedPreferences("interactive",0);
+    String old=pref.getString("movie",null),next=null;
+    if(scene.kind==1){
+     Uri uri=media;
+     if(uri==null)return false;
+     getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);
+     next=uri.toString();
+    }
+    if(!pref.edit().putString("movie",next).putString("scene",json).commit())return false;
+    if(old!=null&&!old.equals(next))try{
+     getContentResolver().releasePersistableUriPermission(Uri.parse(old),Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    }catch(SecurityException ignored){}
     runOnUiThread(()->{
      try{startActivity(new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
        .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,new ComponentName(Studio.this,Interactive.class)));}

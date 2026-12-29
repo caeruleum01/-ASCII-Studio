@@ -5,7 +5,9 @@ layout(location=1) in vec3 color;
 layout(location=2) in vec3 source;
 uniform vec2 screen, grid, extent, finger, atlas;
 uniform vec4 motion; // radius, age, intensity, time in seconds
-uniform int fx, idle;
+uniform int fx, idle, kind;
+uniform sampler2D movie;
+uniform float aspect;
 out vec2 uv;
 out vec3 tint;
 void main(){
@@ -43,6 +45,27 @@ void main(){
  }
  vec2 pos=p+(corner-.5)*stepPx.x*2.528;
  gl_Position=vec4(pos/screen*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
- uv=(vec2(mod(cell.z,atlas.x),floor(cell.z/atlas.x))+corner)/atlas;
- tint=min(vec3(1.),mix(color,source,blend)*glow);
+ float id=cell.z;
+ if(kind==0&&cell.z<.5&&atlas.x==10.&&length(color)==0.)gl_Position=vec4(2.,2.,0.,1.);
+ vec3 dye=color,raw=source;
+ if(kind>0){
+  vec2 st=(cell.xy+.5)/grid;
+  vec2 z=(st-.5)*vec2(1.,1./aspect);
+  float r=length(z),u=0.;
+  if(kind==1){
+   raw=textureLod(movie,st,0.).rgb;
+   u=dot(raw,vec3(.3,.59,.11));
+   dye=raw;
+  }else{
+   if(kind==2)u=.48+.24*sin(z.y*14.+t+3.*sin(6.*z.x-t*.63))+.28*cos(7.*z.x+t*.7+sin(z.y*9.+t));
+   if(kind==3)u=pow(.5+.5*cos(29.*r-t*2.+3.*sin(atan(z.y,z.x)*4.+t*.7+r*9.)),4.);
+   if(kind==4)u=pow(.5+.5*sin(17.*z.x+2.*sin(z.y*5.+t)+t*.8),3.)*(.5+.5*cos(8.*z.y+t*.9));
+   dye=(kind==2?vec3(.85*u,.95,1.):kind==3?vec3(1.,.4+.45*u,.23):vec3(.35,1.,.68))*u;
+   raw=vec3(u,.3*u,1.-.5*u);
+  }
+  id=min(9.,floor(u*10.));
+  if(id<.5)gl_Position=vec4(2.,2.,0.,1.);
+ }
+ uv=(vec2(mod(id,atlas.x),floor(id/atlas.x))+corner)/atlas;
+ tint=min(vec3(1.),mix(dye,raw,blend)*glow);
 }

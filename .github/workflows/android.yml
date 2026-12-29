@@ -23,7 +23,7 @@ jobs:
           export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
           sdk="$ANDROID_HOME/platforms/android-35/android.jar"
           mkdir assets classes dex
-          cp index.html gpu.vert gpu.frag assets/
+          cp index.html gpu.vert gpu.frag movie.vert movie.frag assets/
           aapt2 compile --dir res -o resources.zip
           aapt2 link -I "$sdk" --manifest AndroidManifest.xml -A assets -o base.apk resources.zip
           javac -encoding UTF-8 -source 8 -target 8 -classpath "$sdk" -d classes Studio.java Loop.java Interactive.java Gpu.java
@@ -44,6 +44,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           npm install playwright
           npx playwright install chromium
+          ffmpeg -loglevel error -f lavfi -i testsrc2=size=180x320:rate=24 -t 3 -c:v libvpx clip.webm
           node tests/live.cjs
           node <<'JS'
           const {chromium}=require('playwright');
@@ -127,12 +128,13 @@ jobs:
           name: Vistas-del-editor
           path: |
             editor-*.png
+            espiral.png
             galeria.png
             interactivo.png
       - name: Publicar beta de Android
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[beta-3.2]')
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[beta-3.3]')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp ASCII-Studio.apk ASCII-Studio-3-beta2.apk
-          gh release create android-v3.0.0-beta.2 ASCII-Studio-3-beta2.apk galeria.png interactivo.png --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio 3.0 beta 2 · OpenGL ES y 12 efectos para Android" --notes-file docs/BETA-3-2.md
+          cp ASCII-Studio.apk ASCII-Studio-3-beta3.apk
+          gh release create android-v3.0.0-beta.3 ASCII-Studio-3-beta3.apk galeria.png interactivo.png espiral.png --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio 3.0 beta 3 · Video interactivo y fondos infinitos para Android" --notes-file docs/BETA-3-3.md

@@ -9,7 +9,7 @@ import org.json.*;
 
 public class Interactive extends WallpaperService {
  static class Scene {
-  final int w,h,bg,fx,idle,fps;
+  final int w,h,bg,fx,idle,fps,kind;
   final float aspect,radius,strength,life;
   final boolean fit;
   final char[] glyphs;
@@ -23,6 +23,7 @@ public class Interactive extends WallpaperService {
    if(json==null||json.length()>220000)throw new JSONException("size");
    JSONObject o=new JSONObject(json);
    if(!"ASCII Studio".equals(o.getString("format"))||o.getInt("version")!=1)throw new JSONException("format");
+   kind=o.has("kind")?number(o,"kind",0,4):0;
    w=number(o,"w",1,150);h=number(o,"h",1,500);
    aspect=(float)o.getDouble("aspect");
    if(w*h>18000||!(aspect>=.06f&&aspect<=16))throw new JSONException("dimensions");
@@ -67,14 +68,14 @@ public class Interactive extends WallpaperService {
    registerReceiver(battery,new IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED));
    reload();
   }
-  public void onSharedPreferenceChanged(SharedPreferences p,String k){reload();}
+  public void onSharedPreferenceChanged(SharedPreferences p,String k){if("scene".equals(k)||"movie".equals(k))reload();}
   void reload(){
    releaseGpu();fallback=false;
    try{s=new Scene(prefs.getString("scene",null));}catch(Exception bad){s=null;}
    held=false;last=-100000;wake();
   }
   void wake(){ui.removeCallbacks(draw);if(visible&&ready)ui.post(draw);}
-  public void onVisibilityChanged(boolean v){visible=v;if(!v){held=false;last=-100000;}wake();}
+  public void onVisibilityChanged(boolean v){visible=v;if(!v){if(s!=null&&s.kind==1)releaseGpu();held=false;last=-100000;}wake();}
   public void onSurfaceChanged(SurfaceHolder h,int f,int w,int height){
    releaseGpu();super.onSurfaceChanged(h,f,w,height);ready=true;wake();
   }
@@ -121,8 +122,9 @@ public class Interactive extends WallpaperService {
    }catch(RuntimeException lost){return;}finally{if(canvas!=null)try{holder.unlockCanvasAndPost(canvas);}catch(RuntimeException ignored){}}
    if(s==null)return;
    boolean active=held||now-last<s.life;
-   if(active||(!save&&s.idle!=0)){
-    int fps=save?15:active?s.fps:Math.min(15,s.fps);
+   boolean animated=gpu!=null&&s.kind>0&&!gpu.failed;
+   if(active||animated||(!save&&s.idle!=0)){
+    int fps=save?15:active?s.fps:Math.min(animated?30:15,s.fps);
     ui.postDelayed(draw,Math.max(2,Math.round(1000f/fps)-(SystemClock.uptimeMillis()-now)));
    }
   }

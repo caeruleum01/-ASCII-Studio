@@ -27,7 +27,7 @@ body.max #modos,body.wide #modos,body.wide header,body.wide #tools{display:none}
 @media(max-width:799px) and (orientation:landscape){#live{grid-template-columns:1fr 50%}}
 @media(max-height:590px){#modos{padding:2px}header{padding-block:3px}}
 </style>
-<header><strong><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#00dbff" d="M3 43 19 5h8L11 43Z"/><path fill="#8f24ff" d="M21 5h8l16 38h-8Z"/><path fill="#cd91ff" d="M17 29h4v4h-4zm5 0h4v4h-4zm5 0h4v4h-4z"/></svg> ASCII Studio <small>3 β2</small></strong><span id=info></span><button class=hot id=exportBtn><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg>Exportar</button></header>
+<header><strong><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#00dbff" d="M3 43 19 5h8L11 43Z"/><path fill="#8f24ff" d="M21 5h8l16 38h-8Z"/><path fill="#cd91ff" d="M17 29h4v4h-4zm5 0h4v4h-4zm5 0h4v4h-4z"/></svg> ASCII Studio <small>3 β3</small></strong><span id=info></span><button class=hot id=exportBtn><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg>Exportar</button></header>
 <div id=modos aria-label="Modo">
 <button id=editMode aria-pressed=true>Editor</button><button id=liveMode>Interactivo</button><button id=galleryMode>Galería</button>
 </div>
@@ -44,12 +44,12 @@ body.max #modos,body.wide #modos,body.wide header,body.wide #tools{display:none}
 <label class=slider>Retorno<input id=life type=range min=300 max=3000 step=100 value=1400><output id=lifeOut></output></label>
 <div class=grid><label>En reposo<select id=idle><option>Estático</option><option>Brisa</option><option>Matrix</option></select></label>
 <label>Encuadre<select id=cover><option>Rellenar</option><option>Completo</option></select></label></div>
-<div class=row><button id=capture>Usar editor</button><button id=stash>Guardar escena</button></div>
+<div class=row><button id=capture>Usar editor</button><button hidden id=freeze>Fotograma</button><button id=stash>Guardar escena</button></div>
 <details><summary>Proyecto y privacidad</summary><p>Se guarda la cuadrícula de caracteres y sus colores. Puede reconocerse la imagen. No incluye el archivo original. Al aplicar se sustituye la escena interactiva de esta beta, incluso si después cancelas el selector del sistema.</p>
 <button id=share>Exportar .asciistudio</button><button id=open>Importar proyecto</button><input hidden id=projectFile type=file accept=".asciistudio,application/json,application/octet-stream"></details>
 </div></div>
 <div hidden id=gallery><div class=bar><h2>Escenas</h2><button id=openGallery>Abrir proyecto</button></div>
-<p>Elige una plantilla y desliza el dedo sobre los caracteres.</p><div id=presets class=tiles></div><h3>Mis escenas</h3><div id=collection class=tiles></div></div><main>
+<p>Fondos infinitos · Toca una escena para empezar.</p><div id=generators class=tiles></div><h3>Plantillas</h3><div id=presets class=tiles></div><h3>Mis escenas</h3><div id=collection class=tiles></div></div><main>
 <nav aria-label="Herramientas"><button type=button data-tab="0" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Importar</button><button type=button data-tab="1" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5M7 8h10v8H7z"/></svg>Formato</button><button type=button data-tab="2" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z"/></svg>Ajustes</button><button type=button data-tab="3" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8V4h16v4m-8-4v16m-4 0h8"/></svg>Texto</button><button type=button data-tab="4" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 21a9 9 0 1 1 8-10c0 6-7 1-7 6 0 1 2 4-1 4zM7 11h1m2-4h1m4 1h1"/></svg>Color</button><input hidden type=file id=file accept="image/*,video/*"></nav>
 <section id=preview>
 <div class=bar><strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg> Vista previa</strong><button id=demo>Eclipse</button><select aria-label="Zoom de vista previa" id=view><option value=1>Ajustar</option><option value=.75>75%</option><option value=1.5>150%</option><option value=2>200%</option></select></div>
@@ -524,7 +524,67 @@ function snapshot(){
  }finally{sampling=null;$('density').value=old;size()}
 }
 const ranges={w:[1,150],h:[1,500],aspect:[.06,16],fx:[0,11],idle:[0,2],cover:[0,1],radius:[8,85],power:[10,100],life:[300,3000],rate:[15,90]}
+const names=['','Video en vivo','Aurora','Espiral solar','Jardín de luz']
+const sampleCanvas=document.createElement('canvas'),sampler=sampleCanvas.getContext('2d',{willReadFrequently:true})
+const ramp=' .:-=+*#%@'
+function animateGrid(o,now,encode=false){
+ const {w,h,kind}=o,t=now/1000,grid=encode?new Uint8Array(w*h*8):null
+ let pixels
+ if(kind===1){
+  if(sampleCanvas.width!==w||sampleCanvas.height!==h){sampleCanvas.width=w;sampleCanvas.height=h}
+  sampler.drawImage(v,0,0,w,h);pixels=sampler.getImageData(0,0,w,h).data
+ }
+ let pts=[]
+ for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k++){
+  let x=(i+.5)/w-.5,y=((j+.5)/h-.5)/o.aspect,u,r,g,b,a,d,e
+  if(kind===1){
+   r=a=pixels[k*4];g=d=pixels[k*4+1];b=e=pixels[k*4+2];u=(r*.3+g*.59+b*.11)/255
+  }else{
+   if(kind===2)u=.48+.24*Math.sin(y*14+t+3*Math.sin(6*x-t*.63))+.28*Math.cos(7*x+t*.7+Math.sin(y*9+t))
+   if(kind===3){const rad=Math.hypot(x,y);u=(.5+.5*Math.cos(29*rad-t*2+3*Math.sin(Math.atan2(y,x)*4+t*.7+rad*9)))**4}
+   if(kind===4)u=(.5+.5*Math.sin(17*x+2*Math.sin(y*5+t)+t*.8))**3*(.5+.5*Math.cos(8*y+t*.9))
+   r=255*u*(kind===2?.85*u:kind===3?1:.35);g=255*u*(kind===2?.95:kind===3?.4+.45*u:1);b=255*u*(kind===2?1:kind===3?.23:.68)
+   a=255*u;d=76.5*u;e=255*(1-.5*u)
+  }
+  const ch=ramp[Math.min(9,Math.floor(u*10))]
+  if(encode)cell(grid,k*8,ch,[r,g,b],[Math.round(a),Math.round(d),Math.round(e)])
+  if(ch!==' ')pts.push([i,j,ch,r,g,b,a,d,e])
+ }
+ if(encode){
+  if(!pts.length)cell(grid,0,'.',[1,1,1])
+  o.grid=pack(grid)
+ }
+ return pts
+}
+function dynamic(kind){
+ const aspect=kind===1?v.videoWidth/v.videoHeight:9/19.5
+ if(!(aspect>=.06&&aspect<=16))throw Error('Formato de video incompatible')
+ const w=Math.min(128,Math.round(Math.sqrt(9000*aspect))),h=Math.min(499,Math.max(1,Math.round(w/aspect*.56)))
+ const o={...sceneData(names[kind],w,h,aspect,'#03030b',new Uint8Array(0),[0,0,9,8,10][kind]),kind}
+ animateGrid(o,0,true)
+ return o
+}
+function serialScene(apply=false){
+ if(active.kind!==1)return active
+ let o={...active}
+ animateGrid(o,performance.now(),true)
+ if(!apply){delete o.kind;o.name='Captura de video'}
+ return o
+}
+function syncMovie(){
+ if(src!==v||modeNow===0)return
+ if(modeNow===1&&active?.kind===1&&!document.hidden)v.play().catch(()=>$('notice').textContent='Vuelve al editor y pulsa reproducir.')
+ else v.pause()
+}
+document.addEventListener('visibilitychange',syncMovie)
+function useSource(single=false){
+ try{
+  loadScene(src===v&&!single?dynamic(1):snapshot())
+ }catch(e){alert(e.message)}
+}
+$('freeze').onclick=()=>useSource(true)
 function unpack(o){
+ if(o.kind!==undefined&&![1,2,3,4].includes(o.kind))throw Error('Escena incompatible')
  if(!o||o.format!=='ASCII Studio'||o.version!==1||typeof o.name!=='string'||typeof o.grid!=='string'||o.grid.length>200000||!/^#[a-f0-9]{6}$/i.test(o.bg)||o.w*o.h>18000)throw Error('Proyecto incompatible')
  for(const [key,[lo,hi]] of Object.entries(ranges)){
   if(!Number.isFinite(o[key])||o[key]<lo||o[key]>hi||(key!=='aspect'&&!Number.isInteger(o[key])))throw Error('Parámetros inválidos')
@@ -598,6 +658,8 @@ function loadScene(o){
   else el.value=o[id]
  }
  tune();switchMode(1)
+ $('freeze').hidden=src!==v
+ if(o.kind===1){$('notice').textContent='En bucle y sin audio. Aplicar usa el archivo local. Guardar o exportar conserva solo una captura.';return}
  $('notice').textContent='Toca o desliza. Pulsa Ampliar para ver la escena completa.'
 }
 function frameLive(now){
@@ -605,8 +667,9 @@ function frameLive(now){
  const w=Math.round(c.clientWidth*ratio),h=Math.round(c.clientHeight*ratio)
  if(w!==c.width||h!==c.height){dimensions(c,w,h);rerender=true}
  if(touch&&touch.down)touch.t=now
- if(rerender||((touch||active.idle)&&now-lastLive>=1000/(touch?active.rate:Math.min(15,active.rate))-1)){
+ if(rerender||((touch||active.idle||active.kind)&&now-lastLive>=1000/(touch?active.rate:Math.min(active.kind?30:15,active.rate))-1)){
   if(touch&&now-touch.t>=active.life)touch=null
+  if(active.kind)points=animateGrid(active,now)
   render(c,active,points,touch,now);lastLive=now;rerender=false
  }
 }
@@ -622,10 +685,10 @@ liveCanvas.onlostpointercapture=liveCanvas.onpointercancel=liveCanvas.onpointeru
 $('enlarge').onclick=()=>{$('enlarge').textContent=document.body.classList.toggle('wide')?'Reducir':'Ampliar'}
 function switchMode(n){
  if(loading||full)return
- if(n===1&&!active){try{loadScene(snapshot())}catch(e){loadScene(preset(0));$('notice').textContent=e.message}return}
+ if(n===1&&!active){try{loadScene(src===v?dynamic(1):snapshot())}catch(e){loadScene(preset(0));$('notice').textContent=e.message}return}
  if(!modeNow&&n){wasPlaying=playing;play(false)}
  if(modeNow&&!n)play(wasPlaying)
- modeNow=n;rerender=true;$('enlarge').textContent='Ampliar'
+ modeNow=n;syncMovie();rerender=true;$('enlarge').textContent='Ampliar'
  document.body.classList.remove('wide','max')
  document.querySelector('main').hidden=n!==0
  $('live').hidden=n!==1;$('gallery').hidden=n!==2
@@ -634,9 +697,9 @@ function switchMode(n){
  if(n===2)gallery()
 }
 $('editMode').onclick=()=>switchMode(0)
-$('liveMode').onclick=()=>{if(!modeNow){try{loadScene(snapshot())}catch(e){alert(e.message)}}else switchMode(1)}
+$('liveMode').onclick=()=>{if(!modeNow)useSource();else switchMode(1)}
 $('galleryMode').onclick=()=>switchMode(2)
-$('capture').onclick=()=>{try{loadScene(snapshot());$('notice').textContent='Captura del editor lista. Se usa un solo fotograma.'}catch(e){$('notice').textContent=e.message}}
+$('capture').onclick=()=>useSource()
 const libKey='asciistudio-scenes-1'
 function library(){try{return JSON.parse(localStorage.getItem(libKey)||'[]')}catch{return []}}
 function gallery(){
@@ -652,6 +715,7 @@ function gallery(){
    box.append(del)
   }
  }
+ if(!$('generators').children.length)[2,3,4].forEach(k=>tile(dynamic(k),'generators'))
  if(!$('presets').children.length)catalog.forEach((_,i)=>tile(preset(i),'presets'))
  const items=library();$('collection').replaceChildren()
  if(!items.length)$('collection').textContent='Guarda una escena en Interactivo para verla aquí.'
@@ -664,19 +728,19 @@ $('stash').onclick=()=>{
   const items=library()
   if(items.length>=16)throw Error()
   active.name=name.trim().slice(0,32);$('label').textContent=active.name
-  localStorage.setItem(libKey,JSON.stringify([active,...items]));$('notice').textContent='Guardada en Galería.'
+  localStorage.setItem(libKey,JSON.stringify([{...serialScene(),name:active.name},...items]));$('notice').textContent='Guardada en Galería.'
  }catch{$('notice').textContent='Sin espacio. Exporta el proyecto o elimina una escena.'}
 }
 $('apply').onclick=()=>{
  try{
   if(!window.Studio){$('notice').textContent='El fondo del sistema está disponible en Android.';return}
-  if(!Studio.setScene(JSON.stringify(active)))throw Error()
+  if(!Studio.setScene(JSON.stringify(serialScene(true))))throw Error()
   $('notice').textContent='Escena guardada. Confirma el fondo en Android.'
- }catch{$('notice').textContent='No se pudo aplicar el fondo.'}
+ }catch{$('notice').textContent='No se pudo aplicar. Usa un archivo local en Descargas.'}
 }
 $('share').onclick=()=>{
  try{
-  const json=JSON.stringify(active)
+  const json=JSON.stringify(serialScene())
   if(window.Studio){
    if(!Studio.chunk(pack(new TextEncoder().encode(json)),false)||!Studio.finish('asciistudio',false))throw Error()
    $('notice').textContent='Proyecto guardado en Descargas.'
@@ -694,6 +758,7 @@ $('projectFile').onchange=async e=>{
   if(f.size>220000)throw Error()
   const raw=JSON.parse(await f.text())
   const o=Object.fromEntries(['format','version','name','grid','bg',...Object.keys(ranges)].map(k=>[k,raw[k]]))
+  if([2,3,4].includes(raw.kind))o.kind=raw.kind
   if(typeof o.name!=='string'||o.name.length>32||typeof o.bg!=='string')throw Error()
   loadScene(o)
  }catch{alert('No se pudo abrir este proyecto ASCII Studio.')}
