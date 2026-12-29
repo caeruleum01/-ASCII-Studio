@@ -27,7 +27,7 @@ public class Interactive extends WallpaperService {
    aspect=(float)o.getDouble("aspect");
    if(w*h>18000||!(aspect>=.06f&&aspect<=16))throw new JSONException("dimensions");
    bg=Color.parseColor(o.getString("bg"));
-   fx=number(o,"fx",0,7);idle=number(o,"idle",0,2);fps=number(o,"rate",15,90);
+   fx=number(o,"fx",0,11);idle=number(o,"idle",0,2);fps=number(o,"rate",15,90);
    radius=number(o,"radius",8,85)*.01f;strength=number(o,"power",10,100)*.01f;
    life=number(o,"life",300,3000);fit=number(o,"cover",0,1)==1;
    byte[] d=Base64.decode(o.getString("grid"),Base64.DEFAULT);
@@ -48,6 +48,9 @@ public class Interactive extends WallpaperService {
   SharedPreferences prefs;
   PowerManager power;
   Scene s;
+  Gpu gpu;
+  boolean fallback;
+  void releaseGpu(){if(gpu!=null){gpu.close();gpu=null;}}
   boolean visible,ready,held;
   float px,py;
   long last=-100000;
@@ -66,18 +69,19 @@ public class Interactive extends WallpaperService {
   }
   public void onSharedPreferenceChanged(SharedPreferences p,String k){reload();}
   void reload(){
+   releaseGpu();fallback=false;
    try{s=new Scene(prefs.getString("scene",null));}catch(Exception bad){s=null;}
    held=false;last=-100000;wake();
   }
   void wake(){ui.removeCallbacks(draw);if(visible&&ready)ui.post(draw);}
   public void onVisibilityChanged(boolean v){visible=v;if(!v){held=false;last=-100000;}wake();}
   public void onSurfaceChanged(SurfaceHolder h,int f,int w,int height){
-   super.onSurfaceChanged(h,f,w,height);ready=true;wake();
+   releaseGpu();super.onSurfaceChanged(h,f,w,height);ready=true;wake();
   }
   public void onSurfaceRedrawNeeded(SurfaceHolder h){wake();}
-  public void onSurfaceDestroyed(SurfaceHolder h){ready=false;wake();super.onSurfaceDestroyed(h);}
+  public void onSurfaceDestroyed(SurfaceHolder h){ready=false;releaseGpu();wake();super.onSurfaceDestroyed(h);}
   public void onDestroy(){
-   visible=false;ui.removeCallbacks(draw);
+   releaseGpu();visible=false;ui.removeCallbacks(draw);
    prefs.unregisterOnSharedPreferenceChangeListener(this);
    unregisterReceiver(battery);super.onDestroy();
   }
@@ -94,15 +98,27 @@ public class Interactive extends WallpaperService {
    SurfaceHolder holder=getSurfaceHolder();
    Canvas canvas=null;
    boolean save=power.isPowerSaveMode();
-   try{
-    if(!holder.getSurface().isValid())return;
+   if(!holder.getSurface().isValid())return;
+   if(s!=null&&!fallback){
+    try{
+     if(gpu==null){
+      gpu=new Gpu();
+      gpu.init(Interactive.this,holder.getSurface(),s,now);
+     }
+     gpu.draw(s,px,py,held?0:Math.min(1,(now-last)/s.life),now,save);
+    }catch(Exception unsupported){
+     releaseGpu();fallback=true;
+     android.util.Log.w("ASCIIStudio","Usando Canvas en este dispositivo");
+    }
+   }
+   if(gpu==null)try{
     try{canvas=holder.lockHardwareCanvas();}catch(RuntimeException unsupported){canvas=holder.lockCanvas();}
     if(canvas==null)return;
     if(s==null){
      canvas.drawColor(0xff080810);ink.setTextSize(32);ink.setColor(Color.CYAN);
      canvas.drawText("ASCII Studio · Galería",canvas.getWidth()/2f,canvas.getHeight()/2f,ink);
     }else paint(canvas,now,save);
-   }finally{if(canvas!=null)try{holder.unlockCanvasAndPost(canvas);}catch(RuntimeException ignored){}}
+   }catch(RuntimeException lost){return;}finally{if(canvas!=null)try{holder.unlockCanvasAndPost(canvas);}catch(RuntimeException ignored){}}
    if(s==null)return;
    boolean active=held||now-last<s.life;
    if(active||(!save&&s.idle!=0)){
@@ -138,6 +154,10 @@ public class Interactive extends WallpaperService {
       case 5:x+=R*.45f*F*(float)Math.sin(j*75+now/70);light+=F;break;
       case 6:if(F>0){x+=R*F*(float)Math.sin(i*78+j*45);y+=R*F*(float)Math.cos(i*34+j*65);}break;
       case 7:if(F>0){float a=(float)Math.cos(F*4),b=(float)Math.sin(F*4);x=px+X*a-Y*b;y=py+X*b+Y*a;}break;
+      case 8:if(F>0){float a=(float)Math.cos(F*7),b=(float)Math.sin(F*7);x=px+(X*a-Y*b)*(1-F);y=py+(X*b+Y*a)*(1-F);light+=F*2;}break;
+      case 9:if(F>0){x+=R*.23f*F*Math.sin(12*q-age*10);y+=R*.23f*F*Math.cos(7*q-age*9);}break;
+      case 10:push=R*F*.35f;light+=F*2;y-=R*F*.65f;break;
+      case 11:if(F>0){float spark=(float)Math.exp(-Math.abs(X/R-.14*Math.sin(j*.8+Math.floor(now*.014)))*23);light+=spark*F*6;x+=R*F*spark*.17f;}break;
      }
      if(d>0){x+=push*X/d;y+=push*Y/d;}
     }

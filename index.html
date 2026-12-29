@@ -13,7 +13,7 @@ main{display:flex;flex-direction:column}section{padding:0;height:45%;flex-shrink
 #live{flex:1;min-height:0;display:grid;grid-template-columns:1fr minmax(340px,400px)}
 #stage{background:black;position:relative;min-height:0;min-width:0;overflow:hidden}
 #scene{touch-action:none;cursor:crosshair;display:block}
-#enlarge{position:absolute;right:9px;bottom:8px;font-size:22px;background:#141522bd}
+#enlarge{position:absolute;right:9px;bottom:8px;font-size:13px;background:#141522bd}
 #tools,#gallery{overflow:auto;padding:16px;background:var(--panel)}
 #tools .grid{margin:12px 0}#tools .row button,#share,#open,#openGallery,#stash{background:#242431;font-size:13px}
 #label{font-size:16px;overflow-wrap:anywhere}#apply{padding:8px 12px;font-size:14px}#notice{color:#76e6fa;margin-top:7px}
@@ -27,17 +27,17 @@ body.max #modos,body.wide #modos,body.wide header,body.wide #tools{display:none}
 @media(max-width:799px) and (orientation:landscape){#live{grid-template-columns:1fr 50%}}
 @media(max-height:590px){#modos{padding:2px}header{padding-block:3px}}
 </style>
-<header><strong><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#00dbff" d="M3 43 19 5h8L11 43Z"/><path fill="#8f24ff" d="M21 5h8l16 38h-8Z"/><path fill="#cd91ff" d="M17 29h4v4h-4zm5 0h4v4h-4zm5 0h4v4h-4z"/></svg> ASCII Studio <small>3 β</small></strong><span id=info></span><button class=hot id=exportBtn><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg>Exportar</button></header>
+<header><strong><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#00dbff" d="M3 43 19 5h8L11 43Z"/><path fill="#8f24ff" d="M21 5h8l16 38h-8Z"/><path fill="#cd91ff" d="M17 29h4v4h-4zm5 0h4v4h-4zm5 0h4v4h-4z"/></svg> ASCII Studio <small>3 β2</small></strong><span id=info></span><button class=hot id=exportBtn><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg>Exportar</button></header>
 <div id=modos aria-label="Modo">
 <button id=editMode aria-pressed=true>Editor</button><button id=liveMode>Interactivo</button><button id=galleryMode>Galería</button>
 </div>
 <div id=live hidden>
-<div id=stage><canvas id=scene></canvas><button id=enlarge aria-label="Ampliar o reducir">⛶</button></div>
+<div id=stage><canvas id=scene></canvas><button id=enlarge aria-label="Ampliar o reducir">Ampliar</button></div>
 <div id=tools>
 <div class=bar><strong id=label>Mi escena</strong><button id=apply class=hot>Aplicar fondo</button></div>
 <p id=notice role=status>Toca o desliza sobre la escena.</p>
 <div class=grid>
-<label>Efecto<select id=fx><option>Ondas</option><option>Repulsión</option><option>Atracción</option><option>Linterna</option><option>Revelado</option><option>Glitch</option><option>Dispersión</option><option>Vórtice</option></select></label>
+<label>Efecto<select id=fx><option>Ondas</option><option>Repulsión</option><option>Atracción</option><option>Linterna</option><option>Revelado</option><option>Glitch</option><option>Dispersión</option><option>Vórtice</option><option>Agujero negro</option><option>Fluido</option><option>Ascua</option><option>Relámpago</option></select></label>
 <label>Perfil<select id=rate><option value=15>Ahorro · 15</option><option value=30 selected>Equilibrado · 30</option><option value=60>Fluido · 60</option><option value=90>Máximo · 90</option></select></label></div>
 <label class=slider>Radio<input id=radius type=range min=8 max=85 value=36><output id=radiusOut></output></label>
 <label class=slider>Fuerza<input id=power type=range min=10 max=100 value=72><output id=powerOut></output></label>
@@ -523,7 +523,7 @@ function snapshot(){
   return sceneData('Mi escena',s.width,s.height,outW/outH,$('bg').value,sampling)
  }finally{sampling=null;$('density').value=old;size()}
 }
-const ranges={w:[1,150],h:[1,500],aspect:[.06,16],fx:[0,7],idle:[0,2],cover:[0,1],radius:[8,85],power:[10,100],life:[300,3000],rate:[15,90]}
+const ranges={w:[1,150],h:[1,500],aspect:[.06,16],fx:[0,11],idle:[0,2],cover:[0,1],radius:[8,85],power:[10,100],life:[300,3000],rate:[15,90]}
 function unpack(o){
  if(!o||o.format!=='ASCII Studio'||o.version!==1||typeof o.name!=='string'||typeof o.grid!=='string'||o.grid.length>200000||!/^#[a-f0-9]{6}$/i.test(o.bg)||o.w*o.h>18000)throw Error('Proyecto incompatible')
  for(const [key,[lo,hi]] of Object.entries(ranges)){
@@ -552,7 +552,7 @@ function render(canvas,o,cells,hit,now){
  for(const [i,j,ch,r,g,bl,u,v,z] of cells){
   let x=(w-W)/2+(i+.5)*dx,y=(h-H)/2+(j+.5)*dy,lum=1,mix=0
   if(o.idle===1)y+=dy*.6*Math.sin(now*.0017+i*.19)
-  if(o.idle===2)y=(y+H+now*.00016*H*(1+Math.sin(i*7)*.25))%H+(h-H)/2
+  if(o.idle===2)y=(y-(h-H)/2+H+now*.00016*H*(1+Math.sin(i*7)*.25))%H+(h-H)/2
   if(o.fx===3)lum=.21
   if(amp){
    const X=x-hit.x,Y=y-hit.y,d=Math.hypot(X,Y),q=d/R,F=Math.max(0,1-q)*amp
@@ -565,6 +565,10 @@ function render(canvas,o,cells,hit,now){
    if(o.fx===5){x+=R*.45*F*Math.sin(j*75+Math.floor(now/70));lum+=F}
    if(o.fx===6){x+=R*F*Math.sin(i*78+j*45);y+=R*F*Math.cos(i*34+j*65)}
    if(o.fx===7&&F){x=hit.x+X*Math.cos(F*4)-Y*Math.sin(F*4);y=hit.y+X*Math.sin(F*4)+Y*Math.cos(F*4)}
+   if(o.fx===8&&F){x=hit.x+(X*Math.cos(F*7)-Y*Math.sin(F*7))*(1-F);y=hit.y+(X*Math.sin(F*7)+Y*Math.cos(F*7))*(1-F);lum+=F*2}
+   if(o.fx===9){x+=R*.23*F*Math.sin(12*q-age*10);y+=R*.23*F*Math.cos(7*q-age*9)}
+   if(o.fx===10){push=R*F*.35;lum+=F*2;y-=R*F*.65}
+   if(o.fx===11&&F){const spark=Math.exp(-Math.abs(X/R-.14*Math.sin(j*.8+Math.floor(now*.014)))*23);lum+=spark*F*6;x+=R*F*spark*.17}
    x+=push*X/(d||1);y+=push*Y/(d||1)
   }
   b.fillStyle='rgb('+[(r+(u-r)*mix)*lum,(g+(v-g)*mix)*lum,(bl+(z-bl)*mix)*lum].map(Math.round).join(',')+')'
@@ -594,7 +598,7 @@ function loadScene(o){
   else el.value=o[id]
  }
  tune();switchMode(1)
- $('notice').textContent='Toca o desliza. Prueba ⛶ para ver a pantalla completa.'
+ $('notice').textContent='Toca o desliza. Pulsa Ampliar para ver la escena completa.'
 }
 function frameLive(now){
  const c=$('scene'),ratio=Math.min(window.devicePixelRatio||1,active.rate===15?1:1.7)
@@ -610,18 +614,18 @@ const liveCanvas=$('scene')
 function track(e){
  const r=liveCanvas.getBoundingClientRect()
  touch={x:(e.clientX-r.left)*liveCanvas.width/r.width,y:(e.clientY-r.top)*liveCanvas.height/r.height,t:performance.now(),down:e.type==='pointerdown'||e.buttons!==0}
- rerender=true
+ if(e.type==='pointerdown')rerender=true
 }
 liveCanvas.onpointerdown=e=>{liveCanvas.setPointerCapture(e.pointerId);track(e)}
 liveCanvas.onpointermove=e=>{if(e.buttons||e.pointerType==='mouse')track(e)}
 liveCanvas.onlostpointercapture=liveCanvas.onpointercancel=liveCanvas.onpointerup=()=>{if(touch){touch.down=false;touch.t=performance.now()}}
-$('enlarge').onclick=()=>document.body.classList.toggle('wide')
+$('enlarge').onclick=()=>{$('enlarge').textContent=document.body.classList.toggle('wide')?'Reducir':'Ampliar'}
 function switchMode(n){
  if(loading||full)return
  if(n===1&&!active){try{loadScene(snapshot())}catch(e){loadScene(preset(0));$('notice').textContent=e.message}return}
  if(!modeNow&&n){wasPlaying=playing;play(false)}
  if(modeNow&&!n)play(wasPlaying)
- modeNow=n;rerender=true
+ modeNow=n;rerender=true;$('enlarge').textContent='Ampliar'
  document.body.classList.remove('wide','max')
  document.querySelector('main').hidden=n!==0
  $('live').hidden=n!==1;$('gallery').hidden=n!==2

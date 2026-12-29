@@ -1,11 +1,47 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
 ;(async()=>{
- const b=await chromium.launch()
+ const b=await chromium.launch({args:['--enable-unsafe-swiftshader']})
  try{
   const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true})
   p.on('pageerror',e=>{throw e})
   await p.goto('file://'+process.cwd()+'/index.html')
+  await p.evaluate(([vert,frag])=>{
+   const canvas=document.createElement('canvas')
+   canvas.width=canvas.height=128
+   const g=canvas.getContext('webgl2')
+   const program=g.createProgram()
+   for(const [type,source] of [[g.VERTEX_SHADER,vert],[g.FRAGMENT_SHADER,frag]]){
+    const shader=g.createShader(type);g.shaderSource(shader,source);g.compileShader(shader)
+    if(!g.getShaderParameter(shader,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(shader))
+    g.attachShader(program,shader)
+   }
+   g.linkProgram(program)
+   if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(program))
+   g.useProgram(program)
+   const u=name=>g.getUniformLocation(program,name)
+   for(const [k,v] of Object.entries({screen:128,extent:128,grid:16,finger:64,atlas:1}))g.uniform2f(u(k),v,v)
+   const buf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,buf)
+   const data=[]
+   for(let i=0;i<256;i++)data.push(i%16,i>>4,0,.3,.4,.6,1,.1,.2)
+   g.bufferData(g.ARRAY_BUFFER,new Float32Array(data),g.STATIC_DRAW)
+   for(let i=0;i<3;i++){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,3,g.FLOAT,false,36,i*12);g.vertexAttribDivisor(i,1)}
+   g.bindTexture(g.TEXTURE_2D,g.createTexture())
+   const mask=new Uint8Array(16*16*4)
+   for(let j=0;j<16;j++)for(let i=0;i<16;i++)if(i>=6&&i<=9&&j>=6&&j<=9)mask[(j*16+i)*4+3]=255
+   g.texImage2D(g.TEXTURE_2D,0,g.RGBA,16,16,0,g.RGBA,g.UNSIGNED_BYTE,mask)
+   g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR)
+   g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA)
+   function draw(fx,amp){
+    g.clear(g.COLOR_BUFFER_BIT)
+    g.uniform1i(u('fx'),fx);g.uniform4f(u('motion'),59,.17,amp,1)
+    g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,256)
+    if(g.getError())throw Error('GPU')
+    return canvas.toDataURL()
+   }
+   for(let i=0;i<12;i++)if(draw(i,0)===draw(i,.75))throw Error('GPU '+i)
+  },['gpu.vert','gpu.frag'].map(path=>require('fs').readFileSync(path,'utf8')))
+  console.log('PASSED shaders ES 3 en WebGL2')
   await p.click('#galleryMode')
   assert.equal(await p.locator('#presets button').count(),8)
   await p.screenshot({path:'galeria.png'})
@@ -15,7 +51,7 @@ const assert=require('node:assert/strict')
   const r=await p.locator('#scene').boundingBox()
   await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2)
   assert(await p.evaluate(()=>touch!==null))
-  for(let i=0;i<8;i++){
+  for(let i=0;i<12;i++){
    await p.selectOption('#fx',{index:i})
    assert(await p.evaluate(i=>{
     const c=document.createElement('canvas')
@@ -50,6 +86,6 @@ const assert=require('node:assert/strict')
   await p.evaluate(()=>{window.Studio={setScene(j){window.captured=j;return true}}})
   await p.click('#apply')
   assert(await p.evaluate(()=>captured===JSON.stringify(active)))
-  console.log('PASSED 8 efectos, tacto, galería, archivo, captura y envío al puente')
+  console.log('PASSED 12 efectos, tacto, galería, archivo, captura y envío al puente')
  }finally{await b.close()}
 })()

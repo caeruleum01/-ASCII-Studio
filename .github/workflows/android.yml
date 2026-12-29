@@ -23,10 +23,10 @@ jobs:
           export PATH="$ANDROID_HOME/build-tools/35.0.0:$PATH"
           sdk="$ANDROID_HOME/platforms/android-35/android.jar"
           mkdir assets classes dex
-          cp index.html assets/
+          cp index.html gpu.vert gpu.frag assets/
           aapt2 compile --dir res -o resources.zip
           aapt2 link -I "$sdk" --manifest AndroidManifest.xml -A assets -o base.apk resources.zip
-          javac -encoding UTF-8 -source 8 -target 8 -classpath "$sdk" -d classes Studio.java Loop.java Interactive.java
+          javac -encoding UTF-8 -source 8 -target 8 -classpath "$sdk" -d classes Studio.java Loop.java Interactive.java Gpu.java
           d8 --min-api 29 --lib "$sdk" --output dex classes/dev/caeruleum/asciistudio/*.class
           zip -j base.apk dex/classes.dex
           zipalign -f 4 base.apk aligned.apk
@@ -130,9 +130,9 @@ jobs:
             galeria.png
             interactivo.png
       - name: Publicar beta de Android
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[beta-3]')
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[beta-3.2]')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp ASCII-Studio.apk ASCII-Studio-3-beta.apk
-          gh release create android-v3.0.0-beta.1 ASCII-Studio-3-beta.apk galeria.png interactivo.png --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio 3.0 beta 1 · Fondos interactivos para Android" --notes-file docs/BETA-3.md
+          cp ASCII-Studio.apk ASCII-Studio-3-beta2.apk
+          gh release create android-v3.0.0-beta.2 ASCII-Studio-3-beta2.apk galeria.png interactivo.png --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio 3.0 beta 2 · OpenGL ES y 12 efectos para Android" --notes-file docs/BETA-3-2.md
