@@ -1,30 +1,28 @@
-# ASCII Studio 3.0 · Beta 3 de Android
+# ASCII Studio · Windows 3.0 Beta 1
 
-[Descargar beta y ver capturas](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/android-v3.0.0-beta.3) · [Volver a la versión estable](https://github.com/caeruleum01/-ASCII-Studio/tree/main)
+[Descargar para Windows x64](https://github.com/caeruleum01/-ASCII-Studio/releases/tag/windows-v3.0.0-beta.1) · [Otras versiones](https://github.com/caeruleum01/-ASCII-Studio/releases)
 
-## Novedades de la Beta 3
+## ASCII Studio 3.0 para Windows · Beta 1
 
-Instala **ASCII-Studio-3-beta3.apk** en Android 10 o superior. Aparece como **ASCII Studio 3 β3**. Convive con las versiones anteriores y tiene su propia galería.
+Descarga **ASCII-Studio-Windows-x64.exe** para Windows 10 u 11 de 64 bits. Incluye .NET y requiere [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). El ejecutable es portátil y carece de firma digital. Se incluye SHA256.txt para verificar la descarga.
 
-### Video interactivo
+### Cómo usarlo
 
-1. En **Editor** importa un video local. Recomendamos un MP4 H.264 vertical.
-2. Abre **Interactivo**. Verás el video convertido a caracteres en bucle y sin audio. Elige uno de los 12 efectos y desliza el dedo. El video en vivo usa su proporción y colores de origen con una cuadrícula automática. **Fotograma** captura una imagen fija con los ajustes del editor. **Usar editor** vuelve al video.
-3. Pulsa **Aplicar fondo** y confirma en Android. Prueba sobre una zona libre del escritorio. Algunos lanzadores reservan gestos. El video vuelve a empezar cuando regresas al escritorio después de ocultarlo.
+1. En **Galería**, elige uno de los tres fondos generativos o una de las ocho plantillas. También puedes importar una imagen o video local con **Ctrl + O** y pulsar **Interactivo**.
+2. Mueve el ratón sobre la vista previa y elige entre 12 efectos. Ajusta fuerza, radio y retorno. Prueba **Ampliar** y vuelve con **Esc**.
+3. Pulsa **Usar de fondo**. La aplicación permanece abierta y muestra la escena detrás de los iconos del monitor principal. Mueve el ratón por el escritorio para interactuar.
+4. En el área de notificaciones, junto al reloj o dentro de los iconos ocultos, haz doble clic en ASCII Studio para recuperar el editor. El botón derecho permite pausar, reanudar o salir. Al salir se retira la escena. No se configura el inicio automático.
 
-### Fondos infinitos
+### Cambios y límites
 
-En **Galería** elige Aurora, Espiral solar o Jardín de luz. Se generan en tiempo real sin archivo de video. Puedes cambiar su reacción táctil y guardar el proyecto con el generador.
-
-### Archivos y límites
-
-- Android conserva el permiso de lectura del video seleccionado al aplicar. Mantenlo en el teléfono. Al sustituirlo por otra fuente se libera ese permiso. La app funciona sin permiso de Internet.
-- Guardar una escena de video o exportarla como .asciistudio conserva **solo una captura ASCII** y sus ajustes. Esa imagen puede ser reconocible. Los proyectos anteriores se pueden importar. Exporta los que quieras conservar antes de desinstalar.
-- Aplicar cambia la escena de esta beta incluso si cancelas el selector del sistema. Guarda primero tus cambios.
-- La animación del fondo requiere OpenGL ES 3 y para video una textura externa compatible y un códec que Android pueda reproducir. Ante un fallo de inicialización se intenta mostrar la captura con Canvas. La vista previa puede funcionar aunque el fondo del sistema no admita el video.
-- Recomendamos Equilibrado. Sin tocar, el dibujo animado se limita a 30 FPS y en ahorro de batería a 15. La reproducción se detiene al ocultar el fondo. El rendimiento real depende del dispositivo.
+- La edición de Windows incorpora un visor de escritorio experimental y un diseño horizontal. Usa Canvas en WebView2. La integración depende de la capa WorkerW de Explorer, que puede cambiar entre versiones. Si no encuentra una capa compatible, el editor se mantiene disponible. Queda pendiente probar esta integración en equipos físicos.
+- Los videos interactivos se reproducen en bucle sin audio con sus colores de origen. Puedes elegir Fotograma para usar el resultado fijo del editor. Al guardar un video como escena se conserva una captura.
+- Guarda proyectos .asciistudio con **Ctrl + S** en Interactivo. Para intercambiarlos con Android usa **Galería → Abrir proyecto**. Las escenas contienen colores y caracteres que pueden revelar la imagen de origen.
+- El editor mantiene la exportación de PNG y video hasta 90 FPS. El rendimiento del fondo depende del equipo. Para empezar recomendamos Equilibrado.
+- Las pruebas automáticas ejercitan el ejecutable, el visor sobre una ventana de prueba, las coordenadas simuladas del ratón, los efectos, la galería y la exportación a 60 y 90 FPS.
 
 ## Documentación de la versión estable
+
 
 <p align="center">
   <img src="docs/portada.gif" alt="ASCII Studio · Fondos animados con caracteres" width="100%">

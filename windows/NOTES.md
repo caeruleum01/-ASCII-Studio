@@ -1,18 +1,18 @@
-**ASCII Studio 2.0.1 · Exportación de video**
+## ASCII Studio 3.0 para Windows · Beta 1
 
-- Se reemplazó la grabación en tiempo real por el procesamiento de cada fotograma con su marca de tiempo. La duración elegida se mantiene aunque la exportación tarde más.
-- El menú **Exportar** permite elegir 12, 20, 24, 30, 48, 60 o 90 FPS. Incluye indicador de progreso y cancelación.
-- Las pruebas automáticas decodifican videos de tres segundos a 1280 × 720 y comprueban la duración, los 180 cuadros a 60 FPS y los 270 a 90 FPS, junto con sus marcas de tiempo.
-- Si la fuente tiene menos fotogramas, se pueden repetir. El editor no interpola movimiento. Para equipos modestos se recomienda empezar en 720p.
+Descarga **ASCII-Studio-Windows-x64.exe** para Windows 10 u 11 de 64 bits. Incluye .NET y requiere [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). El ejecutable es portátil y carece de firma digital. Se incluye SHA256.txt para verificar la descarga.
 
-Edición de escritorio para Windows 10 y 11 de 64 bits (x64). **Pendiente de prueba manual en una PC.**
+### Cómo usarlo
 
-- Abre fotos y videos locales con Ctrl + O. La vista inicial usa un encuadre horizontal de 16:9.
-- Ajusta los caracteres, el color, el encuadre y el movimiento mientras ves el resultado.
-- Exporta PNG o video sin audio en MP4 o WebM según el equipo. Pulsa Guardar o cierra el panel y usa Ctrl + S.
+1. En **Galería**, elige uno de los tres fondos generativos o una de las ocho plantillas. También puedes importar una imagen o video local con **Ctrl + O** y pulsar **Interactivo**.
+2. Mueve el ratón sobre la vista previa y elige entre 12 efectos. Ajusta fuerza, radio y retorno. Prueba **Ampliar** y vuelve con **Esc**.
+3. Pulsa **Usar de fondo**. La aplicación permanece abierta y muestra la escena detrás de los iconos del monitor principal. Mueve el ratón por el escritorio para interactuar.
+4. En el área de notificaciones, junto al reloj o dentro de los iconos ocultos, haz doble clic en ASCII Studio para recuperar el editor. El botón derecho permite pausar, reanudar o salir. Al salir se retira la escena. No se configura el inicio automático.
 
-Descarga **ASCII-Studio-Windows-x64.exe** y ábrelo sin instalar la aplicación. Incluye .NET y requiere [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). El ejecutable no tiene firma digital. SHA256.txt contiene su suma de verificación.
+### Cambios y límites
 
-La aplicación genera los archivos. Para usar un video como fondo en Windows necesitas un reproductor de fondos animados.
-
-La comprobación automática abre el ejecutable y vuelve a importar los archivos exportados. Queda pendiente comprobar manualmente los diálogos, el rendimiento y la compatibilidad con distintos equipos.
+- La edición de Windows incorpora un visor de escritorio experimental y un diseño horizontal. Usa Canvas en WebView2. La integración depende de la capa WorkerW de Explorer, que puede cambiar entre versiones. Si no encuentra una capa compatible, el editor se mantiene disponible. Queda pendiente probar esta integración en equipos físicos.
+- Los videos interactivos se reproducen en bucle sin audio con sus colores de origen. Puedes elegir Fotograma para usar el resultado fijo del editor. Al guardar un video como escena se conserva una captura.
+- Guarda proyectos .asciistudio con **Ctrl + S** en Interactivo. Para intercambiarlos con Android usa **Galería → Abrir proyecto**. Las escenas contienen colores y caracteres que pueden revelar la imagen de origen.
+- El editor mantiene la exportación de PNG y video hasta 90 FPS. El rendimiento del fondo depende del equipo. Para empezar recomendamos Equilibrado.
+- Las pruebas automáticas ejercitan el ejecutable, el visor sobre una ventana de prueba, las coordenadas simuladas del ratón, los efectos, la galería y la exportación a 60 y 90 FPS.

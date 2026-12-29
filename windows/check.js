@@ -15,6 +15,26 @@
    await $('file').onchange({target:$('file')})
    if(!src||(src.videoWidth||src.naturalWidth)!==1280||(src.videoHeight||src.naturalHeight)!==720)throw Error('Importación o resolución incorrecta')
  }
+ if($('ratio').value!=='16:9')throw Error('Inicio escritorio')
+ $('galleryMode').click()
+ if($('presets').children.length!==8||$('generators').children.length!==3)throw Error('Galería')
+ $('generators').querySelector('button').click()
+ if(active.kind!==2)throw Error('Generador')
+ localStorage.setItem(libKey,JSON.stringify([active]))
+ if(library()[0].kind!==2)throw Error('Persistencia')
+ localStorage.removeItem(libKey)
+ desktopEvent('desktop')
+ frameLive(performance.now())
+ desktopEvent('move 400 300 800 600')
+ if(!touch||touch.x!==liveCanvas.width/2||touch.y!==liveCanvas.height/2)throw Error('Puntero')
+ for(let i=0;i<12;i++){
+  $('fx').selectedIndex=i;tune();frameLive(performance.now())
+  if(active.fx!==i)throw Error('Efecto '+i)
+ }
+ desktopEvent('pause')
+ if(!suspended)throw Error('Pausa')
+ desktopEvent('resume');desktopEvent('editor')
+ $('editMode').click()
  $('exportBtn').click()
  $('secs').value='3'
  for(const fps of [0,60,90]){
@@ -42,5 +62,12 @@
   }
   results.push(file.type+' 1280x720 '+file.size+' '+fps)
  }
+ $('sheet').close()
+ $('liveMode').click()
+ if(active.kind!==1)throw Error('Video interactivo')
+ await wait(()=>!v.paused&&v.readyState>=2)
+ if(!animateGrid(active,performance.now()).length)throw Error('Video vacío')
+ $('freeze').click()
+ if(active.kind||!v.paused)throw Error('Fotograma')
  return {summary:results.join(', '),clips}
 })().then(r=>window.chrome.webview.postMessage('PASS '+JSON.stringify(r))).catch(e=>window.chrome.webview.postMessage('FAIL '+e))
