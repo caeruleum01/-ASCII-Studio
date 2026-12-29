@@ -22,7 +22,7 @@ public class Studio extends Activity {
   if(android.os.Build.VERSION.SDK_INT<30)view.setOnApplyWindowInsetsListener(null);
   setContentView(view);
   WebSettings s=view.getSettings();
-  s.setJavaScriptEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);
+  s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);
   s.setMediaPlaybackRequiresUserGesture(false);s.setBlockNetworkLoads(true);
   view.addJavascriptInterface(new Export(),"Studio");
   view.setWebViewClient(new WebViewClient(){
@@ -32,8 +32,9 @@ public class Studio extends Activity {
    public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> cb,FileChooserParams params){
     if(pending!=null)pending.onReceiveValue(null);
     pending=cb;
+    boolean project=java.util.Arrays.toString(params.getAcceptTypes()).contains("application/json")||java.util.Arrays.toString(params.getAcceptTypes()).contains("asciistudio");
     Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
-      .putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"image/*","video/*"});
+      .putExtra(Intent.EXTRA_MIME_TYPES,project?new String[]{"*/*"}:new String[]{"image/*","video/*"});
     try{startActivityForResult(pick,10);}catch(Exception e){pending=null;cb.onReceiveValue(null);}
     return true;
    }
@@ -60,8 +61,20 @@ public class Studio extends Activity {
     o.write(Base64.decode(data,Base64.DEFAULT));return true;
    }catch(Exception e){return false;}
   }
+  @JavascriptInterface public boolean setScene(String json){
+   try{
+    new Interactive.Scene(json);
+    if(!getSharedPreferences("interactive",0).edit().putString("scene",json).commit())return false;
+    runOnUiThread(()->{
+     try{startActivity(new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
+       .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,new ComponentName(Studio.this,Interactive.class)));}
+     catch(Exception e){android.widget.Toast.makeText(Studio.this,"Elige ASCII Studio · Interactivo en Fondos animados",1).show();}
+    });
+    return true;
+   }catch(Exception e){return false;}
+  }
   @JavascriptInterface public boolean finish(String ext,boolean wall){
-   if(!ext.matches("webm|mp4|png")||tmp.length()==0)return false;
+   if(!ext.matches("webm|mp4|png|asciistudio")||tmp.length()==0)return false;
    ContentResolver cr=getContentResolver();Uri uri=null;
    try{
     if(wall){
@@ -75,13 +88,16 @@ public class Studio extends Activity {
     }
     ContentValues values=new ContentValues();
     values.put("_display_name","ASCII-"+System.currentTimeMillis()+"."+ext);
-    values.put("mime_type",ext.equals("png")?"image/png":"video/"+ext);
+    values.put("mime_type",ext.equals("asciistudio")?"application/octet-stream":ext.equals("png")?"image/png":"video/"+ext);
     values.put("is_pending",1);
     uri=cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,values);
     try(InputStream in=new FileInputStream(tmp);OutputStream out=cr.openOutputStream(uri)){copy(in,out);}
     values.clear();values.put("is_pending",0);cr.update(uri,values,null,null);tmp.delete();return true;
    }catch(Exception e){if(uri!=null)cr.delete(uri,null,null);return false;}
   }
+ }
+ public void onBackPressed(){
+  view.evaluateJavascript("window.backFromScene && backFromScene()",result->{if(!"true".equals(result))finish();});
  }
  protected void onDestroy(){view.destroy();super.onDestroy();}
 }

@@ -1,18 +1,8 @@
-name: Android
+name: Android interactivo
 on:
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Versión para publicar (dejar en blanco para solo compilar)'
-        type: string
-        required: false
-      notes:
-        description: 'Cambios de esta versión, obligatorios para publicar'
-        type: string
-        required: false
   push:
-    branches: [main]
-    paths-ignore: ['**.md', '.github/workflows/android.yml', 'linux/**', '.github/workflows/linux.yml', 'windows/**', '.github/workflows/windows.yml']
+    branches: [desarrollo/interactivo-3]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -36,7 +26,7 @@ jobs:
           cp index.html assets/
           aapt2 compile --dir res -o resources.zip
           aapt2 link -I "$sdk" --manifest AndroidManifest.xml -A assets -o base.apk resources.zip
-          javac -encoding UTF-8 -source 8 -target 8 -classpath "$sdk" -d classes Studio.java Loop.java
+          javac -encoding UTF-8 -source 8 -target 8 -classpath "$sdk" -d classes Studio.java Loop.java Interactive.java
           d8 --min-api 29 --lib "$sdk" --output dex classes/dev/caeruleum/asciistudio/*.class
           zip -j base.apk dex/classes.dex
           zipalign -f 4 base.apk aligned.apk
@@ -54,6 +44,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           npm install playwright
           npx playwright install chromium
+          node tests/live.cjs
           node <<'JS'
           const {chromium}=require('playwright');
           (async()=>{
@@ -134,22 +125,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Vistas-del-editor
-          path: editor-*.png
-      - name: Publicar la versión estable de Android
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[estable-2.0.1]')
+          path: |
+            editor-*.png
+            galeria.png
+            interactivo.png
+      - name: Publicar beta de Android
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[beta-3]')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.0.1 ASCII-Studio.apk editor-*.png --target "$GITHUB_SHA" --latest --title "ASCII Studio v2.0.1 · Android · Versión estable" --notes-file docs/ANDROID-2.0.1.md
-          gh release edit v1.2.4 --title "ASCII Studio v1.2.4 · Optimización de la vista previa" --notes-file docs/ANDROID-1.2.4.md --latest=false
-          gh release edit android-v2.0.0-preview.1 --title "ASCII Studio 2.0 · Android · Vista previa anterior" --notes-file docs/ANDROID-2.0.md --latest=false
-          gh api repos/caeruleum01/-ASCII-Studio/releases/latest --jq .tag_name
-      - name: Publicar versión con sus notas
-        if: github.event_name == 'workflow_dispatch' && inputs.tag != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
-          NOTES: ${{ inputs.notes }}
-        run: |
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$NOTES" =~ [^[:space:]] ]] || { echo "Indica una versión vX.Y.Z y sus cambios"; exit 1; }
-          gh release create "$TAG" ASCII-Studio.apk --target "$GITHUB_SHA" --title "ASCII Studio $TAG · Android" --notes "$NOTES"
+          cp ASCII-Studio.apk ASCII-Studio-3-beta.apk
+          gh release create android-v3.0.0-beta.1 ASCII-Studio-3-beta.apk galeria.png interactivo.png --target "$GITHUB_SHA" --prerelease --latest=false --title "ASCII Studio 3.0 beta 1 · Fondos interactivos para Android" --notes-file docs/BETA-3.md

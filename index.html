@@ -9,9 +9,47 @@ header{padding:8px 12px;gap:4px}header strong{font-size:17px;gap:4px}header stro
 main{display:flex;flex-direction:column}section{padding:0;height:45%;flex-shrink:0}.player{border:none;border-radius:0;padding:4px 12px;gap:9px;margin:0;background:transparent}#pause{background:none;width:30px;padding:1px}#time{order:0;font-size:12px}#seek{order:1}aside{flex:1;min-height:0;border:1px solid var(--line);border-radius:22px 22px 0 0;border-bottom:0;padding:9px 16px 20px}aside>.bar{margin:0}aside>div:not(.bar){padding:8px 0}.slider{min-height:45px;grid-template-columns:26% 1fr 54px}#edges.mobileHide{display:none}h2{font-size:19px}nav{order:3;flex:none;flex-direction:row;justify-content:space-around;border-top:1px solid var(--line);gap:0;padding:7px 3px max(7px,env(safe-area-inset-bottom))}nav button{font-size:11px;gap:4px;flex:1;padding:5px 0}nav svg{width:22px;height:22px}nav [aria-pressed=true]{background:transparent;color:#c49dff}nav [aria-pressed=true] svg{background:#762ce5;color:white;width:46px;height:26px;padding:2px 12px;border-radius:7px}.swatches{margin:10px 3px}.swatches button{width:34px;height:34px;min-height:34px}
 }
 @media(max-height:500px) and (max-width:799px){main{display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr auto}nav{grid-column:1/3}section{height:100%}aside{border-radius:0}}
-@media(min-width:800px) and (max-width:1050px){main{grid-template-columns:80px minmax(0,1fr) 305px}section{padding:8px}.player{gap:6px}aside{padding:10px}#time{font-size:11px}section .bar strong{font-size:12px}.player #fps{display:none}}#options .grid{margin-top:10px}.bar h2{font-size:19px}#view{width:104px}.slider:first-child output{font-size:13px}#position>label:first-child{margin-bottom:10px}#letters p{color:#c4b7fa}@media(max-width:370px){header strong{font-size:15px}header .hot{padding-inline:6px}header small{font-size:11px}aside{padding-inline:11px}}@media(min-width:800px) and (max-width:940px){section .bar strong{font-size:0;gap:0}}</style>
-<header><strong><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#00dbff" d="M3 43 19 5h8L11 43Z"/><path fill="#8f24ff" d="M21 5h8l16 38h-8Z"/><path fill="#cd91ff" d="M17 29h4v4h-4zm5 0h4v4h-4zm5 0h4v4h-4z"/></svg> ASCII Studio <small>2.0.1</small></strong><span id=info></span><button class=hot id=exportBtn><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg>Exportar</button></header>
-<main>
+@media(min-width:800px) and (max-width:1050px){main{grid-template-columns:80px minmax(0,1fr) 305px}section{padding:8px}.player{gap:6px}aside{padding:10px}#time{font-size:11px}section .bar strong{font-size:12px}.player #fps{display:none}}#options .grid{margin-top:10px}.bar h2{font-size:19px}#view{width:104px}.slider:first-child output{font-size:13px}#position>label:first-child{margin-bottom:10px}#letters p{color:#c4b7fa}@media(max-width:370px){header strong{font-size:15px}header .hot{padding-inline:6px}header small{font-size:11px}aside{padding-inline:11px}}@media(min-width:800px) and (max-width:940px){section .bar strong{font-size:0;gap:0}}#modos{display:flex;justify-content:center;gap:5px;padding:6px;border-bottom:1px solid var(--line)}#modos button{min-height:34px;flex:0 1 180px;padding:5px 7px;font-size:14px}
+#live{flex:1;min-height:0;display:grid;grid-template-columns:1fr minmax(340px,400px)}
+#stage{background:black;position:relative;min-height:0;min-width:0;overflow:hidden}
+#scene{touch-action:none;cursor:crosshair;display:block}
+#enlarge{position:absolute;right:9px;bottom:8px;font-size:22px;background:#141522bd}
+#tools,#gallery{overflow:auto;padding:16px;background:var(--panel)}
+#tools .grid{margin:12px 0}#tools .row button,#share,#open,#openGallery,#stash{background:#242431;font-size:13px}
+#label{font-size:16px;overflow-wrap:anywhere}#apply{padding:8px 12px;font-size:14px}#notice{color:#76e6fa;margin-top:7px}
+#tools details{margin:16px 0;font-size:14px}#tools details button{margin-top:12px}
+#gallery{flex:1;min-height:0}#gallery h3{font-size:19px;margin-top:26px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(145px,42%),1fr));gap:12px;margin-top:14px}
+.tile{position:relative;background:#1b1b28;border-radius:12px;overflow:hidden}.tile>button:first-child{display:flex;flex-direction:column;width:100%;padding:0 0 12px;font-size:14px}.tile canvas{height:160px;width:100%;background:#040410}.del{position:absolute;right:4px;top:4px;background:#10101bd4;min-height:32px}
+input[type=text]{width:100%;padding:10px;border-radius:8px;background:#191928;border:1px solid #424151;margin-top:6px}
+body.max #modos,body.wide #modos,body.wide header,body.wide #tools{display:none}body.wide #live{grid-template-columns:1fr;grid-template-rows:1fr}
+@media(max-width:799px) and (orientation:portrait){#live{grid-template-columns:1fr;grid-template-rows:48% 52%}#tools{padding:10px 14px}#tools .slider{min-height:39px}}
+@media(max-width:799px) and (orientation:landscape){#live{grid-template-columns:1fr 50%}}
+@media(max-height:590px){#modos{padding:2px}header{padding-block:3px}}
+</style>
+<header><strong><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#00dbff" d="M3 43 19 5h8L11 43Z"/><path fill="#8f24ff" d="M21 5h8l16 38h-8Z"/><path fill="#cd91ff" d="M17 29h4v4h-4zm5 0h4v4h-4zm5 0h4v4h-4z"/></svg> ASCII Studio <small>3 β</small></strong><span id=info></span><button class=hot id=exportBtn><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 14v6h16v-6"/></svg>Exportar</button></header>
+<div id=modos aria-label="Modo">
+<button id=editMode aria-pressed=true>Editor</button><button id=liveMode>Interactivo</button><button id=galleryMode>Galería</button>
+</div>
+<div id=live hidden>
+<div id=stage><canvas id=scene></canvas><button id=enlarge aria-label="Ampliar o reducir">⛶</button></div>
+<div id=tools>
+<div class=bar><strong id=label>Mi escena</strong><button id=apply class=hot>Aplicar fondo</button></div>
+<p id=notice role=status>Toca o desliza sobre la escena.</p>
+<div class=grid>
+<label>Efecto<select id=fx><option>Ondas</option><option>Repulsión</option><option>Atracción</option><option>Linterna</option><option>Revelado</option><option>Glitch</option><option>Dispersión</option><option>Vórtice</option></select></label>
+<label>Perfil<select id=rate><option value=15>Ahorro · 15</option><option value=30 selected>Equilibrado · 30</option><option value=60>Fluido · 60</option><option value=90>Máximo · 90</option></select></label></div>
+<label class=slider>Radio<input id=radius type=range min=8 max=85 value=36><output id=radiusOut></output></label>
+<label class=slider>Fuerza<input id=power type=range min=10 max=100 value=72><output id=powerOut></output></label>
+<label class=slider>Retorno<input id=life type=range min=300 max=3000 step=100 value=1400><output id=lifeOut></output></label>
+<div class=grid><label>En reposo<select id=idle><option>Estático</option><option>Brisa</option><option>Matrix</option></select></label>
+<label>Encuadre<select id=cover><option>Rellenar</option><option>Completo</option></select></label></div>
+<div class=row><button id=capture>Usar editor</button><button id=stash>Guardar escena</button></div>
+<details><summary>Proyecto y privacidad</summary><p>Se guarda la cuadrícula de caracteres y sus colores. Puede reconocerse la imagen. No incluye el archivo original. Al aplicar se sustituye la escena interactiva de esta beta, incluso si después cancelas el selector del sistema.</p>
+<button id=share>Exportar .asciistudio</button><button id=open>Importar proyecto</button><input hidden id=projectFile type=file accept=".asciistudio,application/json,application/octet-stream"></details>
+</div></div>
+<div hidden id=gallery><div class=bar><h2>Escenas</h2><button id=openGallery>Abrir proyecto</button></div>
+<p>Elige una plantilla y desliza el dedo sobre los caracteres.</p><div id=presets class=tiles></div><h3>Mis escenas</h3><div id=collection class=tiles></div></div><main>
 <nav aria-label="Herramientas"><button type=button data-tab="0" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Importar</button><button type=button data-tab="1" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5M7 8h10v8H7z"/></svg>Formato</button><button type=button data-tab="2" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zM13 10h4v4h-4zM7 16h4v4H7z"/></svg>Ajustes</button><button type=button data-tab="3" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8V4h16v4m-8-4v16m-4 0h8"/></svg>Texto</button><button type=button data-tab="4" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 21a9 9 0 1 1 8-10c0 6-7 1-7 6 0 1 2 4-1 4zM7 11h1m2-4h1m4 1h1"/></svg>Color</button><input hidden type=file id=file accept="image/*,video/*"></nav>
 <section id=preview>
 <div class=bar><strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg> Vista previa</strong><button id=demo>Eclipse</button><select aria-label="Zoom de vista previa" id=view><option value=1>Ajustar</option><option value=.75>75%</option><option value=1.5>150%</option><option value=2>200%</option></select></div>
@@ -34,7 +72,7 @@ main{display:flex;flex-direction:column}section{padding:0;height:45%;flex-shrink
 <div id=colorFields hidden><label>Paleta<select id=color><option>Violeta neón</option><option>Original</option><option>Blanco</option><option>Matrix</option><option>Carmesí</option><option>Personalizada</option></select></label>
 <div class=grid><label>Caracteres<input id=ink type=color value="#52bcff"></label><label>Fondo<input id=bg type=color value="#030309"></label></div>
 </div></div>
-<div id=letters class=desktop><label>Caracteres<select id=chars><option>ASCII</option><option>Binario</option><option>Hexadecimal</option></select></label></div>
+<div id=letters class=desktop><label>Caracteres<select id=chars><option>ASCII</option><option>Binario</option><option>Hexadecimal</option><option>Bloques</option><option>Braille</option><option>Personalizado</option></select></label><label id=alphabet hidden>De oscuro a claro<input id=glyphs type=text maxlength=48 value=" .:;+*%#@"></label></div>
 <div id=movement hidden><div class=grid><label>Movimiento<select id=motion><option>Onda de luz</option><option>Sin efecto</option><option>Acercamiento</option></select></label><label>Duración<select id=secs><option value=3>3 segundos</option><option value=6 selected>6 segundos</option><option value=12>12 segundos</option><option value=15>15 segundos</option></select></label></div>
 </div>
 </aside></main>
@@ -102,7 +140,7 @@ g.fillStyle='black';g.fillRect(0,0,W,H);g.drawImage(src,(W-W*a/u)*(1+$('panX').v
 data=g.getImageData(0,0,W,H).data
 if(src!==v&&m!==2)cache={src,key,data}
 }
-let dx=c.width/W,dy=c.height/H,mode=$('color').selectedIndex,abc=[' .:-=+*#%@',' 01',' 0123456789ABCDEF'][$('chars').selectedIndex]
+let dx=c.width/W,dy=c.height/H,mode=$('color').selectedIndex,abc=[' .:-=+*#%@',' 01',' 0123456789ABCDEF',' ░▒▓█',' ⠁⠃⠇⠏⠟⠿⡿⣿',$('glyphs').value.replace(/[\u0000-\u001f\ud800-\udfff]/g,'')||' .#'][$('chars').selectedIndex]
 const bg=parseInt($('bg').value.slice(1),16),br=bg>>16,bgG=(bg>>8)&255,bb=bg&255
 if(!full){
  prepare(abc)
@@ -142,6 +180,7 @@ if(sat!==1||angle){
 color=full?'rgb('+rgb.map(Math.round).join(',')+')':rgb.map(n=>Math.max(0,Math.min(255,n)))
 if(!dynamic)palette[idx]=color
 }
+if(sampling)cell(sampling,i*2,ch,color,data?data.subarray(i,i+3):null)
 if(full){ctx.fillStyle=color;ctx.fillText(ch,x*dx,(y+.53)*dy)}
 else{
  const mask=atlas.masks[ch],buf=pixels.data,base=y*dy*stride+x*dx
@@ -155,6 +194,7 @@ else{
 if(!full)ctx.putImageData(pixels,0,0)
 }
 function tick(now){
+ if(modeNow){if(modeNow===1&&!document.hidden)frameLive(now);requestAnimationFrame(tick);return}
  if(dirty&&!loading&&!full){size();last=now}
  else if(playing&&!loading&&!full&&(!src||src===v||$('motion').selectedIndex!==1)){
   const interval=1000/Number($('fps').value)
@@ -375,6 +415,7 @@ function paint(el){
  el.style.setProperty('--pct',100*(+el.value-Number(el.min))/(el.max-el.min)+'%')
 }
 function updateInputs(){
+ $('alphabet').hidden=$('chars').selectedIndex!==5
  document.querySelectorAll('aside input[type=range]').forEach(paint)
  document.querySelectorAll('[data-ink]').forEach(b=>b.classList.toggle('current',$('color').selectedIndex===5&&b.dataset.ink===$('ink').value))
 }
@@ -397,7 +438,7 @@ function progress(){
 $('seek').oninput=()=>{
  play(false);t=Number($('secs').value)*$('seek').value/1000
  if(src===v&&isFinite(v.duration)&&v.duration>0){
-   v.onseeked=()=>{if(!playing&&!full)draw()};v.currentTime=t%v.duration
+   v.onseeked=()=>{if(!playing&&!full&&!modeNow)draw()};v.currentTime=t%v.duration
  }
  draw();paint($('seek'));$('time').textContent=stamp(t)+' / '+stamp(+$('secs').value)
 }
@@ -415,6 +456,246 @@ $('sheet').onclose=()=>{
  $('movement').hidden=tabs[3].getAttribute('aria-pressed')!=='true'
 }
 $('closeSheet').onclick=()=>$('sheet').close()
+
+// La escena guarda por celda un carácter UTF-16, su color y el color de origen.
+let sampling=null,active=null,modeNow=0,wasPlaying=true,touch=null,lastLive=0,rerender=true
+const catalog=['Eclipse','Mar de neón','Luna boreal','Órbita','Cordillera','Pulsar','Ciudad nocturna','Lluvia digital']
+function pack(data){
+ let str=''
+ for(let off=0;off<data.length;off+=16384)str+=String.fromCharCode(...data.subarray(off,off+16384))
+ return btoa(str)
+}
+function cell(data,i,ch,color,raw){
+ const code=ch.charCodeAt(0)
+ data[i]=code>>8;data[i+1]=code
+ for(let k=0;k<3;k++){
+  data[i+2+k]=Math.round(color[k])
+  data[i+5+k]=raw?raw[k]:data[i+2+k]
+ }
+}
+function sceneData(name,w,h,aspect,bg,grid,fx=0,idle=0){
+ return {format:'ASCII Studio',version:1,name,w,h,aspect,bg,grid:pack(grid),fx,idle,cover:0,rate:30,radius:36,power:72,life:1400}
+}
+function preset(n){
+ const w=72,h=88,grid=new Uint8Array(w*h*8)
+ let seed=181+n
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ const abc=' .:;+*x%#@'
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  let x=(i-w/2)/w,y=(j-h/2)/w*1.78,r=Math.hypot(x,y),a=Math.atan2(y,x)
+  let l=rand()>.983?rand()*.8:0,hot=false
+  const glow=(d,k=50)=>Math.exp(-Math.abs(d)*k)
+  if(n===0)l+=glow(r-.29,27)*(.86+.3*Math.sin(9*a-r*18))+glow(y+.25*x,80)*.65
+  if(n===1)for(let k=0;k<11;k++)l+=glow(y-.065*k+.25-.14*Math.sin(x*6+k*.34)-.09*Math.cos(11*x-k*.2),105)*.92
+  if(n===2||n===4){
+   const z=y>.23?.46-y+.022*Math.sin(x*54+y*73):y
+   const peak=.05-.16*Math.abs(Math.sin(5*x+.3))-.039*Math.sin(32*x)-.014*Math.sin(91*x)
+   l+=glow(z-peak,18)+.5*glow(y-.23,60)
+   if(n===2&&Math.hypot(x+.08,z+.42)<.21&&Math.hypot(x,z+.48)>.18){l=1;hot=true}
+   if(n===4)l+=.9*glow(Math.hypot(x,z+.17)-.24,20)*(z<peak?1:0)
+   if(y>.23)l*=.45+.38*Math.cos(200*y)
+  }
+  if(n===3)l+=glow(r-.24,20)+glow(Math.hypot(x,(y+.36*x)*4)-.42,32)*.98
+  if(n===5)l+=glow(r-.29-.077*Math.cos(5*a+8*r),24)+glow(r-.12,36)+.7*glow(x,65)
+  if(n===6){
+   const hgt=.08+.23*Math.sin(Math.floor(i/6)*9.8)
+   if(y>hgt&&y<.48&&i%6!==0)l=rand()>.62?.98:.16
+   l+=glow(y-.48,65)+glow(Math.hypot(x-.14,y+.39)-.16,53)
+  }
+  if(n===7)l=Math.pow(.5+.5*Math.cos(i*32+j*.15),3)*(.3+.7*rand())
+  l=Math.min(1,l)
+  if(l<.1)continue
+  const rgb=n===7?[32,255,135]:hot?[26,244,255]:[124+110*Math.cos(5*y+n),138+96*Math.sin(4*y+n),255]
+  cell(grid,(j*w+i)*8,n===7?(rand()>.5?'0':'1'):abc[Math.floor(l*9)],rgb.map(v=>v*l),[245*l,120*l,45*l])
+ }
+ return sceneData(catalog[n],w,h,9/19.5,'#03030b',grid,[0,7,4,2,3,6,5,1][n],n===7?2:0)
+}
+function snapshot(){
+ const old=$('density').value
+ const max=Math.min(112,Math.floor(Math.sqrt(15500*outW/(.56*outH))))
+ if(max<36)throw Error("Usa un formato menos alargado.")
+ $('density').value=Math.min(+old,max)
+ try{
+  size()
+  sampling=new Uint8Array(s.width*s.height*8)
+  draw()
+  if(!sampling.some((v,i)=>i%8===1&&v))throw Error('Escena vacía. Aumenta el brillo.')
+  return sceneData('Mi escena',s.width,s.height,outW/outH,$('bg').value,sampling)
+ }finally{sampling=null;$('density').value=old;size()}
+}
+const ranges={w:[1,150],h:[1,500],aspect:[.06,16],fx:[0,7],idle:[0,2],cover:[0,1],radius:[8,85],power:[10,100],life:[300,3000],rate:[15,90]}
+function unpack(o){
+ if(!o||o.format!=='ASCII Studio'||o.version!==1||typeof o.name!=='string'||typeof o.grid!=='string'||o.grid.length>200000||!/^#[a-f0-9]{6}$/i.test(o.bg)||o.w*o.h>18000)throw Error('Proyecto incompatible')
+ for(const [key,[lo,hi]] of Object.entries(ranges)){
+  if(!Number.isFinite(o[key])||o[key]<lo||o[key]>hi||(key!=='aspect'&&!Number.isInteger(o[key])))throw Error('Parámetros inválidos')
+ }
+ if(![15,30,60,90].includes(o.rate))throw Error('Perfil inválido')
+ const bin=atob(o.grid)
+ if(bin.length!==o.w*o.h*8)throw Error('Faltan caracteres')
+ const cells=[]
+ for(let i=0;i<bin.length;i+=8){
+  let code=bin.charCodeAt(i)*256+bin.charCodeAt(i+1)
+  if(code<33||code>=55296&&code<=57343)continue
+  let n=i/8
+  cells.push([n%o.w,Math.floor(n/o.w),String.fromCharCode(code),...Array.from(bin.slice(i+2,i+8),v=>v.charCodeAt(0))])
+ }
+ if(!cells.length)throw Error('Escena vacía')
+ return cells
+}
+function render(canvas,o,cells,hit,now){
+ const b=canvas.getContext('2d'),w=canvas.width,h=canvas.height
+ const W=(o.cover?Math.min:Math.max)(w,h*o.aspect),H=W/o.aspect
+ const dx=W/o.w,dy=H/o.h,R=Math.min(w,h)*o.radius/100
+ b.fillStyle=o.bg;b.fillRect(0,0,w,h)
+ b.textAlign='center';b.textBaseline='middle';b.font=dx*1.58+'px monospace'
+ const age=hit?Math.min(1,(now-hit.t)/o.life):1,amp=(1-age)**2*o.power/100
+ for(const [i,j,ch,r,g,bl,u,v,z] of cells){
+  let x=(w-W)/2+(i+.5)*dx,y=(h-H)/2+(j+.5)*dy,lum=1,mix=0
+  if(o.idle===1)y+=dy*.6*Math.sin(now*.0017+i*.19)
+  if(o.idle===2)y=(y+H+now*.00016*H*(1+Math.sin(i*7)*.25))%H+(h-H)/2
+  if(o.fx===3)lum=.21
+  if(amp){
+   const X=x-hit.x,Y=y-hit.y,d=Math.hypot(X,Y),q=d/R,F=Math.max(0,1-q)*amp
+   let push=0
+   if(o.fx===0){const ring=Math.exp(-((q-age*1.8)**2)*32)*amp;push=.19*R*ring;lum+=2*ring}
+   if(o.fx===1)push=.65*R*F
+   if(o.fx===2)push=-d*F*1.6
+   if(o.fx===3)lum+=2.7*F
+   if(o.fx===4)mix=Math.min(1,2.8*F)
+   if(o.fx===5){x+=R*.45*F*Math.sin(j*75+Math.floor(now/70));lum+=F}
+   if(o.fx===6){x+=R*F*Math.sin(i*78+j*45);y+=R*F*Math.cos(i*34+j*65)}
+   if(o.fx===7&&F){x=hit.x+X*Math.cos(F*4)-Y*Math.sin(F*4);y=hit.y+X*Math.sin(F*4)+Y*Math.cos(F*4)}
+   x+=push*X/(d||1);y+=push*Y/(d||1)
+  }
+  b.fillStyle='rgb('+[(r+(u-r)*mix)*lum,(g+(v-g)*mix)*lum,(bl+(z-bl)*mix)*lum].map(Math.round).join(',')+')'
+  b.fillText(ch,x,y)
+ }
+}
+
+window.backFromScene=()=>{if(document.body.classList.contains('wide'))document.body.classList.remove('wide');else if(modeNow)switchMode(0);else return false;return true}
+const fields=['fx','idle','cover','radius','power','life','rate']
+let points=[]
+function tune(){
+ for(const id of fields){
+  const el=$(id)
+  if(el.tagName==='SELECT'&&id!=='rate')active[id]=el.selectedIndex
+  else active[id]=+el.value
+  if(el.type==='range'){paint(el);$(id+'Out').value=id==='life'?(+el.value/1000).toFixed(1)+' s':el.value+'%'}
+ }
+ rerender=true
+}
+fields.forEach(id=>$(id).oninput=tune)
+function loadScene(o){
+ points=unpack(o);active=o;touch=null
+ $('label').textContent=o.name.slice(0,32)
+ for(const id of fields){
+  const el=$(id)
+  if(el.tagName==='SELECT'&&id!=='rate')el.selectedIndex=o[id]
+  else el.value=o[id]
+ }
+ tune();switchMode(1)
+ $('notice').textContent='Toca o desliza. Prueba ⛶ para ver a pantalla completa.'
+}
+function frameLive(now){
+ const c=$('scene'),ratio=Math.min(window.devicePixelRatio||1,active.rate===15?1:1.7)
+ const w=Math.round(c.clientWidth*ratio),h=Math.round(c.clientHeight*ratio)
+ if(w!==c.width||h!==c.height){dimensions(c,w,h);rerender=true}
+ if(touch&&touch.down)touch.t=now
+ if(rerender||((touch||active.idle)&&now-lastLive>=1000/(touch?active.rate:Math.min(15,active.rate))-1)){
+  if(touch&&now-touch.t>=active.life)touch=null
+  render(c,active,points,touch,now);lastLive=now;rerender=false
+ }
+}
+const liveCanvas=$('scene')
+function track(e){
+ const r=liveCanvas.getBoundingClientRect()
+ touch={x:(e.clientX-r.left)*liveCanvas.width/r.width,y:(e.clientY-r.top)*liveCanvas.height/r.height,t:performance.now(),down:e.type==='pointerdown'||e.buttons!==0}
+ rerender=true
+}
+liveCanvas.onpointerdown=e=>{liveCanvas.setPointerCapture(e.pointerId);track(e)}
+liveCanvas.onpointermove=e=>{if(e.buttons||e.pointerType==='mouse')track(e)}
+liveCanvas.onlostpointercapture=liveCanvas.onpointercancel=liveCanvas.onpointerup=()=>{if(touch){touch.down=false;touch.t=performance.now()}}
+$('enlarge').onclick=()=>document.body.classList.toggle('wide')
+function switchMode(n){
+ if(loading||full)return
+ if(n===1&&!active){try{loadScene(snapshot())}catch(e){loadScene(preset(0));$('notice').textContent=e.message}return}
+ if(!modeNow&&n){wasPlaying=playing;play(false)}
+ if(modeNow&&!n)play(wasPlaying)
+ modeNow=n;rerender=true
+ document.body.classList.remove('wide','max')
+ document.querySelector('main').hidden=n!==0
+ $('live').hidden=n!==1;$('gallery').hidden=n!==2
+ $('exportBtn').hidden=n!==0;$('info').hidden=n!==0
+ ;['editMode','liveMode','galleryMode'].forEach((id,i)=>$(id).setAttribute('aria-pressed',String(i===n)))
+ if(n===2)gallery()
+}
+$('editMode').onclick=()=>switchMode(0)
+$('liveMode').onclick=()=>{if(!modeNow){try{loadScene(snapshot())}catch(e){alert(e.message)}}else switchMode(1)}
+$('galleryMode').onclick=()=>switchMode(2)
+$('capture').onclick=()=>{try{loadScene(snapshot());$('notice').textContent='Captura del editor lista. Se usa un solo fotograma.'}catch(e){$('notice').textContent=e.message}}
+const libKey='asciistudio-scenes-1'
+function library(){try{return JSON.parse(localStorage.getItem(libKey)||'[]')}catch{return []}}
+function gallery(){
+ function tile(o,parent,index){
+  const box=document.createElement('div'),btn=document.createElement('button'),c=document.createElement('canvas')
+  c.width=225;c.height=245;box.className='tile'
+  render(c,o,unpack(o),null,0)
+  btn.append(c,document.createTextNode(o.name));btn.onclick=()=>loadScene({...o})
+  box.append(btn);$(parent).append(box)
+  if(index!==undefined){
+   const del=document.createElement('button');del.className='del';del.textContent='✕';del.title='Eliminar'
+   del.onclick=()=>{if(confirm('¿Eliminar esta escena?')){let a=library();a.splice(index,1);localStorage.setItem(libKey,JSON.stringify(a));gallery()}}
+   box.append(del)
+  }
+ }
+ if(!$('presets').children.length)catalog.forEach((_,i)=>tile(preset(i),'presets'))
+ const items=library();$('collection').replaceChildren()
+ if(!items.length)$('collection').textContent='Guarda una escena en Interactivo para verla aquí.'
+ items.forEach((o,i)=>tile(o,'collection',i))
+}
+$('stash').onclick=()=>{
+ const name=prompt('Nombre de la escena',active.name)
+ if(!name?.trim())return
+ try{
+  const items=library()
+  if(items.length>=16)throw Error()
+  active.name=name.trim().slice(0,32);$('label').textContent=active.name
+  localStorage.setItem(libKey,JSON.stringify([active,...items]));$('notice').textContent='Guardada en Galería.'
+ }catch{$('notice').textContent='Sin espacio. Exporta el proyecto o elimina una escena.'}
+}
+$('apply').onclick=()=>{
+ try{
+  if(!window.Studio){$('notice').textContent='El fondo del sistema está disponible en Android.';return}
+  if(!Studio.setScene(JSON.stringify(active)))throw Error()
+  $('notice').textContent='Escena guardada. Confirma el fondo en Android.'
+ }catch{$('notice').textContent='No se pudo aplicar el fondo.'}
+}
+$('share').onclick=()=>{
+ try{
+  const json=JSON.stringify(active)
+  if(window.Studio){
+   if(!Studio.chunk(pack(new TextEncoder().encode(json)),false)||!Studio.finish('asciistudio',false))throw Error()
+   $('notice').textContent='Proyecto guardado en Descargas.'
+  }else{
+   const link=document.createElement('a')
+   link.href=URL.createObjectURL(new Blob([json],{type:'application/octet-stream'}));link.download='Escena.asciistudio';link.click()
+   setTimeout(()=>URL.revokeObjectURL(link.href),15000)
+  }
+ }catch{$('notice').textContent='No se pudo guardar el proyecto.'}
+}
+$('open').onclick=$('openGallery').onclick=()=>$('projectFile').click()
+$('projectFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ try{
+  if(f.size>220000)throw Error()
+  const raw=JSON.parse(await f.text())
+  const o=Object.fromEntries(['format','version','name','grid','bg',...Object.keys(ranges)].map(k=>[k,raw[k]]))
+  if(typeof o.name!=='string'||o.name.length>32||typeof o.bg!=='string')throw Error()
+  loadScene(o)
+ }catch{alert('No se pudo abrir este proyecto ASCII Studio.')}
+ e.target.value=''
+}
+
 panel(2);progress()
 size();requestAnimationFrame(tick)
 </script></html>

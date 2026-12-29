@@ -1,10 +1,14 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.caeruleum.asciistudio.stable" android:versionCode="5" android:versionName="2.0.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.caeruleum.asciistudio.livebeta" android:versionCode="6" android:versionName="3.0.0-beta.1">
 <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
-<application android:label="ASCII Studio 2.0.1" android:icon="@drawable/icon" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar">
+<application android:label="ASCII Studio 3 β" android:icon="@drawable/icon" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar">
 <activity android:name="dev.caeruleum.asciistudio.Studio" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
 </activity>
-<service android:name="dev.caeruleum.asciistudio.Loop" android:permission="android.permission.BIND_WALLPAPER" android:exported="true">
+<service android:label="ASCII Studio · Video" android:name="dev.caeruleum.asciistudio.Loop" android:permission="android.permission.BIND_WALLPAPER" android:exported="true">
+<intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter>
+<meta-data android:name="android.service.wallpaper" android:resource="@xml/wall"/>
+</service>
+<service android:name="dev.caeruleum.asciistudio.Interactive" android:label="ASCII Studio · Interactivo" android:permission="android.permission.BIND_WALLPAPER" android:exported="true">
 <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter>
 <meta-data android:name="android.service.wallpaper" android:resource="@xml/wall"/>
 </service></application></manifest>
