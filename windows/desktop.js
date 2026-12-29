@@ -68,3 +68,13 @@ document.addEventListener('keydown',e=>{
  if(e.ctrlKey&&e.code==='KeyS'){e.preventDefault();if(modeNow===1)$('share').click();else if(!$('save').hidden)$('save').click()}
  if(!modeNow&&e.code==='Space'&&e.target===document.body){e.preventDefault();$('pause').click()}
 })
+$('freeze').onclick=()=>{
+ try{
+  loadScene(snapshot())
+ }catch(e){
+  if(active?.kind===1){
+   loadScene(serialScene())
+   $('notice').textContent='El fotograma del editor quedó vacío. Se usó la luz del video interactivo.'
+  }else $('notice').textContent=e.message
+ }
+}

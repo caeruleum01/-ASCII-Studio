@@ -1,4 +1,5 @@
 (async()=>{
+ window.alert=message=>window.chrome.webview.postMessage('FAIL '+message)
  const results=[]
  const clips=[]
  const wait=async test=>{
